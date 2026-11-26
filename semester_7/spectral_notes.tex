@@ -2147,7 +2147,7 @@ $G(T)$, а значит, и $\overline{G(T)}=G(\overline T)$.
 \item Если $(Tu,u)\ge m\norm u^2$ при всех $u\in\Dom(T)$,
   то $(-\infty,m)\subset\Pi(T)$.
 \item Если $T$ плотно определён и $\lambda\in\Pi(T)$,
-  то $\Ran(T^*-\bar\lambda\id)=\Hh$.
+  то $\operatorname{Im}(T^*-\bar\lambda\id)=\Hh$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -2178,7 +2178,7 @@ $\beta\ne0$. Раскрываем квадрат нормы
 
 \item \at{DdQgQF1YTs8}{710}{11:50}.
 Для $y\in\Hh$ задаём функционал
-$F_y(z)=(x,y)$ на $\Ran(T-\lambda\id)$, где
+$F_y(z)=(x,y)$ на $\operatorname{Im}(T-\lambda\id)$, где
 $z=(T-\lambda\id)x$. Вектор $x$ однозначно определяется по $z$,
 поскольку $\lambda\in\Pi(T)$. По оценке регулярности
 \[
@@ -2200,8 +2200,8 @@ $(T^*-\bar\lambda\id)u=y$.\qedhere
 оператора $A$ постоянно на каждой из двух открытых полуплоскостей.
 Индексы дефекта определяются равенствами
 \[
- n_+=\dim\Ran(A+\ii\id)^\perp,\qquad
- n_-=\dim\Ran(A-\ii\id)^\perp.
+ n_+=\dim\operatorname{Im}(A+\ii\id)^\perp,\qquad
+ n_-=\dim\operatorname{Im}(A-\ii\id)^\perp.
 \]
 \end{definition}
 
@@ -2261,7 +2261,7 @@ $(A^*-\ii\id)(w-u)=0$. Ядро нулевое, откуда $w=u\in\Dom(A)$.
 Все три слагаемых лежат в $\Dom(A^*)$.
 Возьмём $x\in\Dom(A^*)$ и разложим $(A^*-\ii\id)x$ по
 \[
- \Hh=\Ran(A-\ii\id)\oplus\ker(A^*+\ii\id).
+ \Hh=\operatorname{Im}(A-\ii\id)\oplus\ker(A^*+\ii\id).
 \]
 Тогда $(A^*-\ii\id)x=(A-\ii\id)y+w$, где $y\in\Dom(A)$
 и $w\in\ker(A^*+\ii\id)$. Так как $Ay=A^*y$ и
@@ -2307,7 +2307,7 @@ $y=0$, откуда и $v=0$.
 симметрического оператора $A$ есть оператор
 \[
  U=(A+\ii\id)(A-\ii\id)^{-1}\colon
- \Ran(A-\ii\id)\longrightarrow\Ran(A+\ii\id).
+ \operatorname{Im}(A-\ii\id)\longrightarrow\operatorname{Im}(A+\ii\id).
 \]
 \end{definition}
 Оба образа замкнуты. Если $x=(A-\ii\id)y$, то $Ux=(A+\ii\id)y$.
@@ -2322,7 +2322,7 @@ $y=0$, откуда и $v=0$.
 $y=0$ и $x=0$. Кроме того,
 \[
  U-\id=2\ii(A-\ii\id)^{-1},\qquad
- \Ran(U-\id)=\Dom(A).
+ \operatorname{Im}(U-\id)=\Dom(A).
 \]
 Поэтому образ $U-\id$ плотен в $\Hh$.
 
@@ -2331,7 +2331,7 @@ $y=0$ и $x=0$. Кроме того,
 между ортогональными дополнениями к области и образу $U$.
 \[
  \begin{array}{ccc}
- \Ran(A-\ii\id) & \xrightarrow{\ U\ } & \Ran(A+\ii\id)\\
+ \operatorname{Im}(A-\ii\id) & \xrightarrow{\ U\ } & \operatorname{Im}(A+\ii\id)\\
  \oplus & & \oplus\\
  \ker(A^*+\ii\id) & \xrightarrow{\ U_1\ } & \ker(A^*-\ii\id).
  \end{array}
@@ -2353,12 +2353,12 @@ $y=0$ и $x=0$. Кроме того,
 \Needspace{11\baselineskip}
 \begin{proposition}[Обратное преобразование Кэли]
 \at{DdQgQF1YTs8}{5341}{1:29:01}.
-Пусть $U$ изометричен на $\Dom(U)$ и $\Ran(U-\id)$ плотен
+Пусть $U$ изометричен на $\Dom(U)$ и $\operatorname{Im}(U-\id)$ плотен
 в $\Hh$. Тогда $U$ есть преобразование Кэли симметрического
 оператора $A$, причём
 \[
- \Dom(A)=\Ran(U-\id),\qquad
- n_-=\dim\Dom(U)^\perp,\qquad n_+=\dim\Ran(U)^\perp.
+ \Dom(A)=\operatorname{Im}(U-\id),\qquad
+ n_-=\dim\Dom(U)^\perp,\qquad n_+=\dim\operatorname{Im}(U)^\perp.
 \]
 \end{proposition}
 \begin{proof}
@@ -2366,7 +2366,7 @@ $y=0$ и $x=0$. Кроме того,
 \[
  ((U-\id)y,x)=(Uy,Ux)-(y,x)=0.
 \]
-Из плотности $\Ran(U-\id)$ следует $x=0$. Значит, оператор
+Из плотности $\operatorname{Im}(U-\id)$ следует $x=0$. Значит, оператор
 $A=\ii(U+\id)(U-\id)^{-1}$ однозначно определён.
 Чтобы доказать его симметричность, по лемме~\ref{lem:adjoint-graph}
 достаточно проверить $(v,Wu)=0$ при всех $u,v\in G(A)$.
@@ -2385,7 +2385,7 @@ $A=\ii(U+\id)(U-\id)^{-1}$ однозначно определён.
 \]
 Последнее равенство следует из изометричности $U$.
 По формуле преобразования Кэли
-$\Dom(U)=\Ran(A-\ii\id)$ и $\Ran(U)=\Ran(A+\ii\id)$.
+$\Dom(U)=\operatorname{Im}(A-\ii\id)$ и $\operatorname{Im}(U)=\operatorname{Im}(A+\ii\id)$.
 Их ортогональные дополнения дают указанные индексы.
 \end{proof}
 
@@ -3997,7 +3997,7 @@ $\sigma(A_\theta^*)=\{\bar\lambda:\lambda\in\sigma(A_\theta)\}$
 Для замыкания $T$ минимального оператора на предыдущем
 семинаре получили $\Pi(T)=\CC\setminus\RR$.
 Так как $T$ самосопряжён, по пункту 3 теоремы~\ref{thm:symmetric-regularity}
-$\Ran(T-\lambda\id)=\Hh$ при всех $\lambda\in\CC\setminus\RR$.
+$\operatorname{Im}(T-\lambda\id)=\Hh$ при всех $\lambda\in\CC\setminus\RR$.
 Оценка регулярности даёт ограниченный обратный на образе.
 Следовательно, $\rho(T)=\CC\setminus\RR$ и $\sigma(T)=\RR$.
 
