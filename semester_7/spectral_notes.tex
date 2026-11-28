@@ -2310,21 +2310,33 @@ $y=0$, откуда и $v=0$.
  \operatorname{Im}(A-\ii\id)\longrightarrow\operatorname{Im}(A+\ii\id).
 \]
 \end{definition}
-Оба образа замкнуты. Если $x=(A-\ii\id)y$, то $Ux=(A+\ii\id)y$.
-Из равенства
-\[
- \norm{(A-\ii\id)y}^2=\norm{Ay}^2+\norm y^2
- =\norm{(A+\ii\id)y}^2
-\]
-следует изометричность $U$. Коразмерность его области определения равна $n_-$,
+Оба образа замкнуты. Коразмерность области определения $U$ равна $n_-$,
 а коразмерность образа равна $n_+$.
-Если $Ux=x$, то $(A+\ii\id)y=(A-\ii\id)y$, значит,
+
+\begin{lemma}[Свойства преобразования Кэли]
+Пусть $U$~--- преобразование Кэли оператора $A$.
+\begin{enumerate}
+\item $\norm{Ux}=\norm x$ для всех $x\in\Dom(U)$.
+\item $\ker(U-\id)=\{0\}$ и образ $U-\id$ плотен в $\Hh$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item Если $x=(A-\ii\id)y$, то $Ux=(A+\ii\id)y$. Поэтому
+\[
+ \norm{x}^2=\norm{Ay}^2+\norm y^2=\norm{Ux}^2.
+\]
+
+\item Если $Ux=x$, то $(A+\ii\id)y=(A-\ii\id)y$, значит,
 $y=0$ и $x=0$. Кроме того,
 \[
  U-\id=2\ii(A-\ii\id)^{-1},\qquad
  \operatorname{Im}(U-\id)=\Dom(A).
 \]
-Поэтому образ $U-\id$ плотен в $\Hh$.
+Поэтому образ $U-\id$ плотен в $\Hh$.\qedhere
+\end{enumerate}
+\end{proof}
 
 \at{DdQgQF1YTs8}{4981}{1:23:01}.
 Пусть индексы дефекта равны. Выберем унитарный оператор
