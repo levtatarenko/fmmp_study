@@ -2138,6 +2138,11 @@ $G(T)$, а значит, и $\overline{G(T)}=G(\overline T)$.
 \sessionsection{Лекция 7. Самосопряжённость и преобразование Кэли}
 \record{16 октября}{DdQgQF1YTs8}
 
+\begin{reminder}
+Плотно определённый оператор $A$ симметричен и замкнут
+тогда и только тогда, когда $A=\overline A\subset A^*$.
+\end{reminder}
+
 \topic{Поле регулярности симметрического оператора}{\at{DdQgQF1YTs8}{71}{1:11}}
 \begin{theorem}
 \label{thm:symmetric-regularity}
@@ -2177,10 +2182,15 @@ $\beta\ne0$. Раскрываем квадрат нормы
 Сокращаем $\norm u$ при $u\ne0$ и получаем оценку регулярности.
 
 \item \at{DdQgQF1YTs8}{710}{11:50}.
-Для $y\in\Hh$ задаём функционал
-$F_y(z)=(x,y)$ на $\operatorname{Im}(T-\lambda\id)$, где
-$z=(T-\lambda\id)x$. Вектор $x$ однозначно определяется по $z$,
-поскольку $\lambda\in\Pi(T)$. По оценке регулярности
+Поскольку $\lambda\in\Pi(T)$, имеем взаимно однозначное соответствие
+\[
+ \begin{array}{ccc}
+ \Dom(T) & \xrightarrow{\,T-\lambda\id\,} & \operatorname{Im}(T-\lambda\id)\\
+ x & \longleftrightarrow & z=(T-\lambda\id)x.
+ \end{array}
+\]
+Для $y\in\Hh$ задаём на образе функционал $F_y(z)=(x,y)$.
+По оценке регулярности
 \[
  |F_y(z)|\le\norm x\norm y\le c_\lambda^{-1}\norm z\norm y.
 \]
@@ -2339,15 +2349,25 @@ $y=0$ и $x=0$. Кроме того,
 \end{proof}
 
 \at{DdQgQF1YTs8}{4981}{1:23:01}.
-Пусть индексы дефекта равны. Выберем унитарный оператор
+При равных индексах дефекта выбираем унитарный $U_1$.
 \[
- U_1\colon\ker(A^*+\ii\id)\longrightarrow\ker(A^*-\ii\id).
+ \begin{array}{ccc}
+ \Hh & \xrightarrow{\;\widetilde U\;} & \Hh\\
+ \Vert & & \Vert\\
+ \ker(A^*+\ii\id) & \xrightarrow{\;U_1\;} & \ker(A^*-\ii\id)\\
+ \oplus & & \oplus\\
+ \operatorname{Im}(A-\ii\id) & \xrightarrow{\;U\;} & \operatorname{Im}(A+\ii\id).
+ \end{array}
 \]
-Прямая сумма $U\oplus U_1$ унитарна на $\Hh$.
-К ней применяем обратное преобразование Кэли.
+Оператор $\widetilde U=U\oplus U_1$ унитарен на $\Hh$.
+Обратное преобразование Кэли для $\widetilde U$ даёт расширение $B$.
 
-Преобразование Кэли переводит график $G(A)$ в график $G(U)$
-отображением $K$. Оно и его обратное задаются формулами
+\at{DdQgQF1YTs8}{5101}{1:25:01}.
+Преобразование Кэли действует на графиках по формулам
+\[
+ G(U)=K(G(A)),\qquad G(A)=K^{-1}(G(U)),
+\]
+где
 \[
  K\binom{x}{y}=\binom{y-\ii x}{y+\ii x},\qquad
  K^{-1}\binom{z}{w}=\binom{(w-z)/(2\ii)}{(w+z)/2}.
@@ -2369,14 +2389,15 @@ $y=0$ и $x=0$. Кроме того,
 \]
 \end{proposition}
 \begin{proof}
-Если $Ux=x$, то для всех $y\in\Dom(U)$
+Докажем, что $1\notin\sigma_p(U)$. Если $Ux=x$, то для всех $y\in\Dom(U)$
 \[
  ((U-\id)y,x)=(Uy,Ux)-(y,x)=0.
 \]
 Из плотности $\operatorname{Im}(U-\id)$ следует $x=0$. Значит, оператор
 $A=\ii(U+\id)(U-\id)^{-1}$ однозначно определён.
-Чтобы доказать его симметричность, по лемме~\ref{lem:adjoint-graph}
-достаточно проверить $(v,Wu)=0$ при всех $u,v\in G(A)$.
+По лемме~\ref{lem:adjoint-graph} симметричность $A$ равносильна
+включению $G(A)\subset G(A^*)=(W(G(A)))^\perp$.
+Поэтому проверим $(v,Wu)=0$ при всех $u,v\in G(A)$.
 Пишем эти векторы через $h,p\in\Dom(U)$.
 \[
  v=\binom{(Uh-h)/(2\ii)}{(Uh+h)/2},\qquad
@@ -2394,6 +2415,22 @@ $A=\ii(U+\id)(U-\id)^{-1}$ однозначно определён.
 По формуле преобразования Кэли
 $\Dom(U)=\operatorname{Im}(A-\ii\id)$ и $\operatorname{Im}(U)=\operatorname{Im}(A+\ii\id)$.
 Их ортогональные дополнения дают указанные индексы.
+\end{proof}
+
+\begin{corollary}
+Для изометрии $U$ с плотным образом $U-\id$ замкнутость $\Dom(U)$
+влечёт замкнутость обратного преобразования Кэли $A$.
+Оператор $A$ самосопряжён тогда и только тогда, когда $U$ унитарен на $\Hh$.
+\end{corollary}
+\begin{proof}
+Если $\Dom(U)$ замкнута, то график изометрии $U$ замкнут.
+Тогда $G(A)=K^{-1}(G(U))$ замкнут, поскольку $K$ и $K^{-1}$
+непрерывны. Если $U$ унитарен на $\Hh$,
+то $\Dom(U)=\operatorname{Im}(U)=\Hh$ и оба индекса дефекта
+равны нулю. По теореме~\ref{thm:self-adjoint-defect} оператор $A$
+самосопряжён. Обратно, для самосопряжённого $A$ оба индекса
+нулевые, поэтому замкнутые образы $A\pm\ii\id$ равны $\Hh$.
+Следовательно, его преобразование Кэли унитарно на $\Hh$.
 \end{proof}
 
 \sessionsection{Лекция 8. Самосопряжённые расширения}
