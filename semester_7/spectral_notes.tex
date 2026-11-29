@@ -2521,51 +2521,92 @@ $n_\pm(\widetilde A)=n_\pm(A)-k$ (\at{Hsak3UepdSQ}{910}{15:10}).
 \begin{proof}[Доказательство теоремы Фон Неймана]
 \leavevmode
 \begin{enumerate}
-\item \at{Hsak3UepdSQ}{1331}{22:11}.
-Пусть $B$~--- самосопряжённое расширение $A$. Его индексы
-дефекта равны нулю, поэтому у преобразования Кэли $B$
-область и образ замкнуты и имеют коразмерность нуль.
-Следовательно, это унитарный оператор на $\Hh$.
-Поскольку преобразование Кэли действует на графиках
-линейным отображением $K$, оно сохраняет включение.
-Значит, преобразование Кэли $B$ продолжает $U$.
-Оно сохраняет скалярное произведение и отображает
-$\Dom(U)$ на $\operatorname{Im}(U)$, поэтому переводит
-$\Dom(U)^\perp$ на $\operatorname{Im}(U)^\perp$.
-Это изометрия между двумя дефектными подпространствами $A$,
-откуда $n_+=n_-$.
+\item \textit{Необходимость.} \at{Hsak3UepdSQ}{1331}{22:11}.
+Пусть $\widetilde{\widetilde A}$~--- самосопряжённое расширение $A$.
+Тогда $n_\pm(\widetilde{\widetilde A})=0$ и для
+$\widetilde{\widetilde U}=K(\widetilde{\widetilde A})$ имеем
+\[
+ \Dom(\widetilde{\widetilde U})^\perp
+ =\operatorname{Im}(\widetilde{\widetilde U})^\perp=\{0\}.
+\]
+Преобразование $K$ переводит замкнутый график в замкнутый.
+Поэтому изометрия $\widetilde{\widetilde U}$ замкнута.
+Если последовательность из её области сходится, то её образы
+образуют фундаментальную последовательность. По замкнутости графика
+предел принадлежит области. Образ замкнут, так как
+$\widetilde{\widetilde U}$ изометрична на замкнутой области.
+Значит, область и образ равны $\Hh$, и $\widetilde{\widetilde U}$
+унитарен.
 
-Обратно, при равных индексах выбираем изометрию
-$U_1$ из $\ker(A^*+\ii\id)$ на $\ker(A^*-\ii\id)$
-(\at{Hsak3UepdSQ}{2310}{38:30}). Тогда
-$\Dom(\widetilde U)=\operatorname{Im}(\widetilde U)=\Hh$
-для $\widetilde U=U\oplus U_1$.
-Образ $\widetilde U-\id$ плотен, поэтому обратное
-преобразование Кэли даёт симметрический оператор $\widetilde A$.
-Его график замкнут, поскольку он получен из замкнутого
-графика $\widetilde U$ отображением $K^{-1}$.
-Коразмерности области и образа $\widetilde U$ нулевые,
-поэтому $n_\pm(\widetilde A)=0$.
+Из включения $G(A)\subset G(\widetilde{\widetilde A})$ после
+применения $K$ получаем
+$G(U)\subset G(\widetilde{\widetilde U})$.
+Если $\xi\perp\Dom(U)$ и $x\in\Dom(U)$, то
+\[
+ (\widetilde{\widetilde U}\xi,Ux)
+ =(\widetilde{\widetilde U}\xi,\widetilde{\widetilde U}x)
+ =(\xi,x)=0.
+\]
+Унитарный оператор $\widetilde{\widetilde U}$ переводит
+$\Dom(U)$ на $\operatorname{Im}(U)$, поэтому его ограничение
+\[
+ \left.\widetilde{\widetilde U}\right|_{\ker(A^*+\ii\id)}
+ \colon \ker(A^*+\ii\id)\longrightarrow \ker(A^*-\ii\id)
+\]
+есть изометрия на всё второе ядро. Отсюда $n_+=n_-$.
+
+\textit{Достаточность.} \at{Hsak3UepdSQ}{2310}{38:30}.
+При $n_+=n_-$ берём любую изометрию
+$U_1\colon\ker(A^*+\ii\id)\longrightarrow\ker(A^*-\ii\id)$
+на всё второе ядро и полагаем $\widetilde U=U\oplus U_1$. Тогда
+\[
+ \Dom(\widetilde U)=\Hh,\qquad \operatorname{Im}(\widetilde U)=\Hh.
+\]
+Образ $\widetilde U-\id$ плотен, поскольку
+\[
+ \operatorname{Im}(\widetilde U-\id)
+ \supset\operatorname{Im}(U-\id)=\Dom(A).
+\]
+Поэтому $\widetilde A=K^{-1}(\widetilde U)$ существует и является
+симметрическим расширением $A$. Преобразование $K^{-1}$
+сохраняет включение графиков и замкнутость. Имеем
+\[
+ n_+(\widetilde A)=\dim\operatorname{Im}(\widetilde U)^\perp=0,
+ \qquad
+ n_-(\widetilde A)=\dim\Dom(\widetilde U)^\perp=0.
+\]
 По теореме~\ref{thm:self-adjoint-defect} оператор $\widetilde A$
 самосопряжён.
 
-\item Для $\widetilde A=K^{-1}(\widetilde U)$ получаем
+\item \at{Hsak3UepdSQ}{2739}{45:39}.
+По обратному преобразованию Кэли
+\[
+ \Dom(\widetilde A)=\operatorname{Im}(\widetilde U-\id)
+ =\{(\widetilde U-\id)x:x\in\Hh\}.
+\]
+Разлагаем $x=x_0+x_1$ по
+$\Hh=\Dom(U)\oplus\ker(A^*+\ii\id)$. Тогда
+\[
+ (\widetilde U-\id)x=(U-\id)x_0+(U_1-\id)x_1.
+\]
+Первое слагаемое пробегает $\Dom(A)$, второе лежит в сумме
+дефектных подпространств. По разложению $\Dom(A^*)$ из лекции~7
+эти слагаемые образуют прямую сумму. Получаем
 (\at{Hsak3UepdSQ}{3991}{1:06:31})
 \[
  \begin{aligned}
  \Dom(\widetilde A)
- &=\operatorname{Im}(\widetilde U-\id)\\
  &=\operatorname{Im}(U-\id)\oplus\operatorname{Im}(U_1-\id)\\
  &=\Dom(A)\oplus\{U_1x-x:x\in\ker(A^*+\ii\id)\}.
  \end{aligned}
 \]
-По разложению $\Dom(A^*)$ из лекции~7 вектор $U_1x-x$
-соответствует столбцу $\binom{-x}{U_1x}$ в прямой сумме
-двух дефектных подпространств. При $u=-x$ получаем
-$\binom{u}{-U_1u}$, то есть график изометрии $T=-U_1$.
-При переборе всех $U_1$ так получаются все $T$.
-Сумма с $\Dom(A)$ прямая по тому же разложению.
-Оператор $\widetilde A$ действует как $A^*$ на своей области.\qedhere
+В прямой сумме двух ядер отождествляем столбец $\binom{u}{v}$
+с суммой $u+v$ (\at{Hsak3UepdSQ}{4828}{1:20:28}).
+Вектор $U_1x-x$ соответствует столбцу $\binom{-x}{U_1x}$.
+При $u=-x$ он принимает вид $\binom{u}{-U_1u}$, поэтому
+в формулировке можно взять $T=-U_1$.
+По пункту~1 любое самосопряжённое расширение получается
+таким выбором $U_1$. На своей области оно действует как $A^*$.\qedhere
 \end{enumerate}
 \end{proof}
 
