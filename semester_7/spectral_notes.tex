@@ -768,6 +768,7 @@ $R_CR_D=R_{DC}$. Иными словами, индексы аргументов
 
 \topic{Гомоморфизмы и переплетение}{\at{8kQuUxC-VVg}{3960}{1:06:00}}
 \begin{theorem}[Сохранение функционального исчисления]
+\label{thm:calculus-homomorphism}
 Для генераторов с одноместным исчислением, удовлетворяющим
 условию на разностные производные, справедливы следующие свойства.
 \begin{enumerate}
@@ -1061,201 +1062,357 @@ $Q_3=\varepsilon[[B,A],A]+O(\varepsilon^2)$:
 
 \topic{ВКБ-подстановка}{\at{Ks_j6QaMPJ4}{2250}{37:30}}
 \begin{exercise}[Построение квазимоды]
-Для гамильтониана $H(x,p)$ с квантуемым импульсом
-$P=-\ii h\partial_x$ найти фазу $S$ и амплитуду $\varphi$
-в выражении $u=\ee^{\ii S/h}\varphi$, чтобы
-$\widehat Hu=O(h^2)$ в формальном разложении.
-Гамильтониан квантуется с действием производных до
-умножения. Если рассматривается уравнение на заданное
-собственное значение, его переносят в гамильтониан.
-\end{exercise}
-Обозначим через $U$ умножение на $\ee^{\ii S/h}$.
-В одномерном случае по правилу Лейбница
+Пусть $H(x,p)$~--- гамильтониан. Квантуем его с порядком
 \[
- U^{-1}PUv
- =\ee^{-\ii S/h}(-\ii h)\partial_x(\ee^{\ii S/h}v)
- =-\ii h\,\partial_xv+S_xv .
+ \widehat H=H\left(\overset2x,\overset1{-\ii h\frac{\partial}{\partial x}}\right):
 \]
-$U$ коммутирует с умножением на $x$, поэтому сопряжённый
-символ получается подстановкой $S_x-\ii h\partial_x$
-вместо $P$. Здесь $S_x$ действует умножением, поэтому
-$[\partial_x,S_x]v=\partial_x(S_xv)-S_x\partial_xv=S_{xx}v$
-и $[[\partial_x,S_x],S_x]=0$. По предшествующей формуле
+сначала действуют производные, затем умножения. Требуется
+построить асимптотическое решение уравнения $\widehat Hu=0$,
+то есть найти $u(x,h)$ с невязкой $\widehat Hu=O(h^k)$
+и определить $k$.
+\end{exercise}
+Для уровня энергии $E$ в этой задаче заменяют $H$ на $H-E$.
+Асимптотические собственные функции называют квазимодами.
+Например, для осциллятора оператор состоит из второй
+производной и квадратичного потенциала. Разложение по $h$
+при подстановке обрывается.
+
+\at{Ks_j6QaMPJ4}{2621}{43:41}.
+Ищем ВКБ-решение $u(x,h)=\ee^{\ii S(x)/h}\varphi(x)$,
+где $S$~--- вещественная фаза, $\varphi$~--- амплитуда,
+пока не зависящая от $h$. Подставим $u$ и умножим слева на
+$\ee^{-\ii S(x)/h}$. Если $U$~--- умножение на
+$\ee^{\ii S(x)/h}$, то $U^{-1}=U^*$, и получаем
+$U^{-1}\widehat H U\varphi$. Сопряжение $A\mapsto U^{-1}AU$
+сохраняет функциональное исчисление
+(теорема~\ref{thm:calculus-homomorphism}). Поэтому
 \[
  U^{-1}\widehat H U
- =H(x,S_x)-\ii h\left(
-    H_p(x,S_x)\partial_x+\tfrac12 H_{pp}(x,S_x)S_{xx}
-    \right)+O(h^2).
+ =H\left(\overset2{U^{-1}xU},
+         \overset1{U^{-1}\left(-\ii h\frac{\partial}{\partial x}\right)U}
+   \right).
 \]
-Здесь члены разложения действуют на амплитуду $\varphi$.
-В нескольких переменных в первом слагаемом в скобках
-появляется скалярное произведение с $\partial_x\varphi$,
-а во втором~--- свёртка двух матриц. По отдельности
-зануляем члены порядков $1$ и $h$. Получаем
-уравнение Гамильтона--Якоби
+Для оператора умножения $U^{-1}xU=x$. Для оператора
+дифференцирования в одномерном случае получаем
 \[
- H(x,S_x)=0.
+ \ee^{-\ii S/h}\left(-\ii h\frac{\partial}{\partial x}\right)
+              (\ee^{\ii S/h}f)
+ =-\ii h\frac{\partial f}{\partial x}+\frac{\partial S}{\partial x}f.
 \]
-Член порядка $h$ даёт уравнение переноса
+Применяем формулу Тейлора первого порядка при
+$A=\partial S/\partial x$, $B=\partial/\partial x$ и
+$\varepsilon=-\ii h$. Действительно,
 \[
- H_p(x,S_x)\cdot\partial_x\varphi+
- \tfrac12\tr\!\left(H_{pp}(x,S_x)S_{xx}\right)\varphi=0 .
+ [B,A]f=\frac{\partial}{\partial x}
+           \left(\frac{\partial S}{\partial x}f\right)
+          -\frac{\partial S}{\partial x}\frac{\partial f}{\partial x}
+       =\frac{\partial^2 S}{\partial x^2}f,\qquad
+ [[B,A],A]=0,
 \]
-При выполнении обоих уравнений в рассматриваемом разложении
-$\widehat H u$ имеет порядок $O(h^2)$.
+так как $[B,A]$ и $A$ действуют умножением. Разлагаем $H$
+по второму аргументу. Умножения на $x$ и на $\partial S/\partial x$
+коммутируют, а производная от амплитуды берётся до умножения на $H_p$:
+\[
+ U^{-1}\widehat H U\varphi
+ =H\left(x,\frac{\partial S}{\partial x}\right)\varphi
+   -\ii h\left(
+       H_p\frac{\partial\varphi}{\partial x}
+       +\frac12 H_{pp}\frac{\partial^2 S}{\partial x^2}\varphi
+       \right)_{\!p=\partial S/\partial x}
+   +O(h^2).
+\]
+Для невязки $O(h^2)$ зануляем коэффициенты при $1$ и $h$.
+Первый даёт уравнение Гамильтона--Якоби для $S$, второй~---
+уравнение для $\varphi$. В многомерном случае система имеет вид
+\[
+ \begin{cases}
+ H(x,\partial S/\partial x)=0,\\[2pt]
+ \displaystyle
+ \left(
+ H_p\cdot\frac{\partial\varphi}{\partial x}
+ +\frac12\tr\left(H_{pp}\frac{\partial^2 S}{\partial x^2}\right)\varphi
+ \right)_{\!p=\partial S/\partial x}=0.
+ \end{cases}
+\]
+Для большей точности берут
+$\ee^{\ii S/h}(\varphi(x)+h\psi(x)+\cdots)$.
+После решения уравнения Гамильтона--Якоби добавка $h\psi$
+сказывается начиная с порядка $h^2$: её произведение
+с $H(x,\partial S/\partial x)$ равно нулю.
 
 \topic{Лагранжева поверхность и характеристики}{\at{Ks_j6QaMPJ4}{3963}{1:06:03}}
-В фазовом пространстве $(x,p)\in\RR^{2n}$ обозначим
-$\theta=\sum_jp_j\dd x_j$ и
-$\omega=\sum_j\dd x_j\wedge\dd p_j=-\dd\theta$.
+Рассмотрим график градиента $S$ в фазовом пространстве:
+\[
+ \Lambda=\{(x,p)\in\RR^{2n}_{x,p}:p=\partial S/\partial x\}.
+\]
+\begin{center}
+\begin{minipage}{.8\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+ \draw[->] (0,0)--(-1.32,-1.02) node[below] {$x_1$};
+ \draw[->] (0,0)--(2.85,.17) node[right] {$x_n$};
+ \draw[->] (0,0)--(-.4,1.82) node[above left] {$p_1$};
+ \draw[->] (0,0)--(.18,1.96) node[above] {$p_n$};
+ \draw[thick] (-.45,.52)
+   .. controls (.35,1.2) and (1.55,1.7) .. (2.78,1.8)
+   .. controls (3.09,1.81) and (3.18,1.7) .. (3.14,1.42)
+   -- (3.16,1.06)
+   .. controls (1.75,.93) and (.91,.79) .. (.12,.54)
+   .. controls (-.12,.46) and (-.32,.37) .. cycle;
+ \node[above] at (2.75,1.82) {$p=\dfrac{\partial S}{\partial x}$};
+\end{tikzpicture}
+\captionof{figure}{График градиента фазы.
+По доске в \at{Ks_j6QaMPJ4}{4082}{1:08:02}.}
+\end{minipage}
+\end{center}
+
+Для глобально определённой $S$ проекция $\pi_x\colon\Lambda\to\RR^n_x$
+является диффеоморфизмом. На $\Lambda$ имеем $p\,\dd x=\dd S$,
+поэтому
+\[
+ \omega|_\Lambda=0,\qquad
+ \omega=\sum_{j=1}^n\dd x_j\wedge\dd p_j,
+ \qquad \dd(p\,\dd x)=\dd^2 S=0\quad\text{на }\Lambda.
+\]
 \begin{definition}
-$n$-мерную подповерхность $\Lambda$ называют лагранжевой,
-если $\omega|_\Lambda=0$. Гамильтоново векторное поле
-$X_H$ определяется равенством $\omega(X_H,V)=\dd H(V)$
-для всех векторов $V$. В координатах $X_H=(H_p,-H_x)$.
+$n$-мерная поверхность в $\RR^{2n}_{x,p}$, на которой
+$\omega|_\Lambda=0$, называется лагранжевой.
 \end{definition}
+Уравнение Гамильтона--Якоби означает, что
+$\Lambda^n\subset\Gamma^{2n-1}=\{H=0\}$.
+
 \begin{lemma}
-График $p=S_x$ лагранжев, а уравнение Гамильтона--Якоби
-равносильно включению этого графика в $H=0$.
-На лагранжевой поверхности, лежащей в $H=0$, поле $X_H$
-касательно к поверхности.
+На лагранжевой поверхности $\Lambda$ в регулярной части
+уровня $\Gamma=\{H=0\}$ косой градиент
+$\operatorname{sgrad}H=(H_p,-H_x)$ касается $\Lambda$.
 \end{lemma}
 \begin{proof}
-На графике $\theta=\dd S$, поэтому
-$\omega|_\Lambda=-\dd(\dd S)=0$. Проекция $\pi_x$ графика
-обратима. Подстановка $p=S_x$ в $H=0$ даёт уравнение
-Гамильтона--Якоби. Если $V$ касателен к $\Lambda$,
-$\dd H(V)=0$, и значит $\omega(X_H,V)=0$. Пространство
-$T\Lambda$ равно своему симплектическому ортогоналу,
-поскольку оно изотропно и имеет половинную размерность.
-Поэтому $X_H\in T\Lambda$.
+В точке $Q\in\Lambda$ имеем
+$T_Q\Lambda\subset T_Q\Gamma\subset\RR^{2n}$.
+Берём косоортогональные дополнения относительно $\omega$:
+\[
+ (T_Q\Gamma)^{\perp_\omega}\subset
+ (T_Q\Lambda)^{\perp_\omega}=T_Q\Lambda.
+\]
+Первое пространство одномерно, так как $\omega$ невырожденна
+и $\dim T_Q\Gamma=2n-1$. Последнее равенство следует
+из лагранжевости. Для $\xi\in T_Q\Gamma$
+\[
+ \omega(\xi,\operatorname{sgrad}H)=-\dd H(\xi)=0,
+\]
+поскольку $H=0$ на $\Gamma$. Значит, косой градиент порождает
+$(T_Q\Gamma)^{\perp_\omega}$ и лежит в $T_Q\Lambda$.
 \end{proof}
-Для построения поверхности берут начальную
-$(n-1)$-мерную поверхность в $H=0$, на которой начальная фаза
-согласована с формой $p\dd x$, и выпускают из неё характеристики,
-поперечные к ней. В координатах $(t,\alpha)$
-\[
- \dot x=H_p,\qquad \dot p=-H_x,\qquad
- S(x(t,\alpha))=S^0(\alpha)+
-       \int_0^t p(s,\alpha)\cdot\dot x(s,\alpha)\dd s .
-\]
-На начальной поверхности $x^0(\alpha),p^0(\alpha)$ требуется
-$H(x^0,p^0)=0$ и $p^0\dd x^0=\dd S^0$.
-Вдоль потока $\dot H=H_x\cdot H_p-H_p\cdot H_x=0$.
-Гамильтонов поток сохраняет $\omega$, потому что
-$\mathcal L_{X_H}\omega=\dd(\iota_{X_H}\omega)=\dd^2H=0$.
-Поэтому попарные значения $\omega$ на перенесённых
-начальных касательных векторах нулевые. На паре с
-$X_H$ форма тоже нулевая в силу сохранения $H$.
-Поперечность к начальной поверхности обеспечивает
-размерность $n$ у полученной $\Lambda$. Если её
-проекция на пространство $x$ локально обратима, то
-$\dd\theta=0$ на $\Lambda$ и можно восстановить $S$
-интегрированием $\theta$. Вдоль траектории
-$\partial_t S=p\cdot\dot x$, что и даёт приведённую
-формулу с начальным значением.
 
-\begin{figure}[ht]
+\at{Ks_j6QaMPJ4}{5040}{1:24:00}.
+Начальная поверхность $\gamma^{n-1}$ задаётся
+$x=x^0(\alpha)$, $p=p^0(\alpha)$, где $\alpha$~---
+$(n-1)$-мерный параметр. Проекция на $x$ однозначна. Выбираем
+начальные данные так, чтобы
+\begin{enumerate}
+\item $H(x^0(\alpha),p^0(\alpha))=0$, то есть
+      $\gamma^{n-1}\subset\Gamma^{2n-1}$.
+\item $p^0(\alpha)\,\dd x^0(\alpha)=\dd S^0(\alpha)$,
+      где $S^0$~--- начальная фаза.
+\item $H_p(x^0(\alpha),p^0(\alpha))$ не касается
+      поверхности $x^0(\alpha)$.
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}{.88\linewidth}
 \centering
-\begin{tikzpicture}[scale=.95,>=Stealth]
- \coordinate (o) at (0,0);
- \draw[->] (o)--(-1.5,-.95) node[below] {$x_1$};
- \draw[->] (o)--(2,-.05) node[right] {$x_n$};
- \draw[->] (o)--(-.4,1.45) node[above] {$p_1$};
- \draw[->] (o)--(.04,1.65) node[above] {$p_n$};
- \draw[thick] (-1.25,.48) .. controls (-.58,1.1) and (1.25,1.91) .. (2.2,1.46)
-   .. controls (2.3,1.3) and (2.08,1.07) .. (2.19,.95)
-   .. controls (1.1,.95) and (-.36,.48) .. cycle;
- \draw (.22,.69) -- (.57,1.17) -- (1.16,1.23) -- (.92,.77) -- cycle;
- \fill (.68,.93) circle (1pt);
- \node[below] at (.77,.91) {$x^0$};
- \node at (1.45,1.73) {$p=\partial S/\partial x$};
+\begin{tikzpicture}[>=Stealth,scale=.89]
+ \draw[->] (0,0)--(-1.35,-1.05) node[below] {$x_1$};
+ \draw[->] (0,0)--(3.2,.26) node[right] {$x_n$};
+ \draw[->] (0,0)--(-.34,2.13) node[above left] {$p_1$};
+ \draw[->] (0,0)--(.12,2.27) node[above] {$p_n$};
+ \draw[thick] (.13,1.82)
+   .. controls (.64,1.76) and (1.31,1.42) .. (1.68,.78)
+   node[below right] {$\gamma^{n-1}$};
+ \draw (.13,1.82)
+   .. controls (.77,2.75) and (2.78,3.54) .. (3.04,2.85)
+   node[above=8pt] {$\Lambda^n$}
+   .. controls (3.59,2.5) and (4.25,1.83) .. (4.57,1.2)
+   .. controls (3.53,1.26) and (2.11,1.07) .. (1.68,.78);
+ \draw[->] (.35,1.75) .. controls (.94,2.4) and (1.91,2.72) .. (2.43,2.8);
+ \draw (2.43,2.8) .. controls (2.61,2.83) and (2.85,2.84) .. (3.04,2.85);
+ \draw[->] (.58,1.65) .. controls (1.19,2.24) and (2.13,2.52) .. (2.67,2.56);
+ \draw (2.67,2.56) .. controls (2.87,2.58) and (3.15,2.59) .. (3.37,2.6);
+ \draw[->] (.83,1.51) .. controls (1.51,2.04) and (2.47,2.19) .. (2.99,2.25);
+ \draw (2.99,2.25) .. controls (3.21,2.27) and (3.52,2.26) .. (3.71,2.27);
+ \draw (1.09,1.35) .. controls (1.92,1.98) and (3.09,1.99) .. (4.04,1.94);
+ \draw (1.34,1.15) .. controls (2.12,1.68) and (3.37,1.72) .. (4.28,1.65);
+ \draw (1.53,.99) .. controls (2.41,1.42) and (3.6,1.5) .. (4.44,1.43);
+ \node[fill=white,inner sep=1pt] at (2.88,2.41) {$(H_p,-H_x)$};
+ \draw[thick] (.32,-.35)
+   .. controls (.86,-.52) and (1.55,-1.09) .. (1.73,-1.65)
+   node[below] {$x^0(\alpha)$};
+ \draw[densely dashed] (.13,1.82)--(.32,-.35);
+ \draw[densely dashed] (1.68,.78)--(1.73,-1.65);
+ \draw[->] (1.39,-1.04)--(2.26,-.77) node[right] {$H_p$};
 \end{tikzpicture}
-\caption{График градиента фазы в фазовом пространстве.
-По доске в \at{Ks_j6QaMPJ4}{4035}{1:07:15}.}
-\end{figure}
+\captionof{figure}{Характеристики и проекция $\gamma^{n-1}$. По доске в \at{Ks_j6QaMPJ4}{5575}{1:32:55}.}
+\end{minipage}
+\end{center}
 
-\topic{Якобиан, амплитуда и фокальная точка}{\at{Ks_j6QaMPJ4}{6900}{1:55:00}}
-Пусть $M=\partial x/\partial(t,\alpha)$, $J=\det M$.
-После нахождения $S$ на участке с обратимой проекцией
-уравнение для $x$ имеет вид $\dot x=F(x)$, где
-$F(x)=H_p(x,S_x(x))$. Каждый столбец $M$
-удовлетворяет линеаризованному уравнению, поэтому
-$\dot M=(\partial_x F)M$. Формула дифференцирования
-определителя по элементам матрицы даёт
-\[
- \frac{\dot J}{J}=
- \frac{1}{\det M}\sum_{j,k}\operatorname{cof}_{jk}(M)\dot M_{jk}
- =\tr(M^{-1}\dot M)=\tr(\partial_xF).
-\]
-В последнем переходе используется цикличность следа.
-По правилу цепочки
-$\tr(\partial_xF)=\tr H_{px}+\tr(H_{pp}S_{xx})$.
-Производная амплитуды вдоль характеристики равна
-$H_p\cdot\partial_x\varphi$. Уравнение переноса принимает
-вид $\dot\varphi+\tfrac12(\dot J/J-\tr H_{px})\varphi=0$.
-Умножение на $\sqrt{|J|}$ и свёртывание двух членов
-в производную произведения дают
+Третье условие даёт поперечность и в фазовом пространстве,
+и после проекции на $x$. Из $\gamma^{n-1}$ выпускаем
+траектории системы Гамильтона:
 \[
  \begin{aligned}
- \partial_t(\sqrt{\abs J}\,\varphi)
-     &=\tfrac12\tr H_{px}\sqrt{\abs J}\,\varphi,\\
- \varphi(t,\alpha)&=\varphi(0,\alpha)
-    \sqrt{\frac{\abs{J(0,\alpha)}}{\abs{J(t,\alpha)}}}
-    \exp\!\left(\tfrac12\int_0^t\tr H_{px}\dd s\right).
+ \frac{\partial x}{\partial t}&=H_p(x,p),&
+ \frac{\partial p}{\partial t}&=-H_x(x,p),\\
+ x(0,\alpha)&=x^0(\alpha),&
+ p(0,\alpha)&=p^0(\alpha).
  \end{aligned}
 \]
-В фокальной точке $J=0$ и проекция на $x$ перестаёт быть
-локально обратимой. На рисунке одна точка $x^0$ имеет
-несколько прообразов с различными импульсами. Тогда
-представление единственной фазой $S(x)$ перестаёт описывать
-всю поверхность около такой точки.
-\begin{lemma}[Лемма Арнольда, локальные координаты]
-Для лагранжевой поверхности в окрестности каждой её
-точки из координат $x_j,p_j$ можно выбрать локальные
-координаты вида $(x_I,p_J)$, где $I$ и $J$~---
-дополнительные множества индексов.
-\end{lemma}
-Когда вырождается проекция $\Lambda$ на $x$, переходят к
-проекции на импульсы $p$ или на смешанную координатную
-плоскость. При $n=1$ это выбор между $x$ и $p$, а при
-$n=2$ возможны, например, пары $(x_1,p_2)$ и $(x_2,p_1)$.
-Замене координаты $x_j$ на $p_j$ соответствует
-преобразование Фурье по $x_j$. Лемма обеспечивает
-существование такого локального выбора
-\at{Ks_j6QaMPJ4}{8686}{2:24:46}.
+Эти траектории образуют лагранжеву поверхность $\Lambda^n$
+с параметрами $(t,\alpha)$.
 
-\begin{figure}[ht]
+\topic{Уравнение для амплитуды. Формула Лиувилля}{\at{Ks_j6QaMPJ4}{5640}{1:34:00}}
+Ищем $\varphi$ в координатах $(t,\alpha)$ на $\Lambda$.
+По первому уравнению Гамильтона
+\[
+ H_p\cdot\frac{\partial\varphi}{\partial x}
+ =\frac{\partial x}{\partial t}\cdot\frac{\partial\varphi}{\partial x}
+ =\frac{\partial\varphi}{\partial t}.
+\]
+
+\at{Ks_j6QaMPJ4}{5760}{1:36:00}.
+Там, где $\Lambda$ проецируется диффеоморфно на $x$,
+фазу восстанавливаем интегрированием $p\,\dd x$ на $\Lambda$.
+Интеграл локально не зависит от пути, поэтому берём
+траекторию системы Гамильтона:
+\[
+ S(x(t,\alpha))
+ =S^0(\alpha)+\int_0^t p(s,\alpha)\cdot
+                 \frac{\partial x}{\partial s}(s,\alpha)\dd s .
+\]
+
+Второе слагаемое уравнения для амплитуды выразим через
+якобиан проекции. Для $x$ имеем автономное уравнение
+\[
+ \frac{\partial x}{\partial t}=F(x),\qquad
+ F(x)=H_p(x,\partial S/\partial x).
+\]
+\begin{theorem}[Формула Лиувилля]
+Пусть $A=\partial x/\partial(t,\alpha)$.
+Там, где $\det A\ne0$, выполнено равенство
+\[
+ \frac{1}{\det A}\frac{\partial\det A}{\partial t}
+ =\operatorname{div}F .
+\]
+\end{theorem}
+\begin{proof}
+Переставляя производные, получаем
+\[
+ \frac{\partial A}{\partial t}
+ =\frac{\partial}{\partial(t,\alpha)}\frac{\partial x}{\partial t}
+ =\frac{\partial}{\partial(t,\alpha)}F(x(t,\alpha))
+ =\frac{\partial F}{\partial x} A .
+\]
+Докажем формулу для логарифмической производной определителя:
+\[
+ \frac{1}{\det A}\frac{\partial\det A}{\partial t}
+ =\tr\left(A^{-1}\frac{\partial A}{\partial t}\right).
+\]
+При дифференцировании определителя по правилу Лейбница
+получается сумма определителей, в каждом из которых
+продифференцирован ровно один столбец. Обозначим столбцы
+через $A^{(j)}$ и алгебраические дополнения элементов
+$a_{ij}$ через $C_{ij}$. Расписываем $A^{-1}$ через алгебраические
+дополнения. Тогда
+\[
+ \tr\left(A^{-1}\frac{\partial A}{\partial t}\right)
+ =\frac{1}{\det A}
+    \sum_{j=1}^{n}\left(
+        C_{1j}\frac{\partial a_{1j}}{\partial t}+\cdots+
+        C_{nj}\frac{\partial a_{nj}}{\partial t}\right).
+\]
+В скобках стоит разложение по $j$-му столбцу определителя
+\[
+ \det\left(A^{(1)},\ldots,A^{(j-1)},
+    \frac{\partial A^{(j)}}{\partial t},A^{(j+1)},\ldots,A^{(n)}\right).
+\]
+Поэтому сумма равна $\partial_t\det A$. Подставляя выражение
+для $\partial A/\partial t$ под след, получаем
+\[
+ \tr\left(A^{-1}\frac{\partial F}{\partial x}A\right)
+ =\tr\frac{\partial F}{\partial x}=\operatorname{div}F .\qedhere
+\]
+\end{proof}
+
+\at{Ks_j6QaMPJ4}{7860}{2:11:00}.
+Обозначим якобиан проекции $\Lambda$ на $x$ через $J=\det A$. По формуле Лиувилля для $F(x)=H_p(x,\partial S/\partial x)$
+имеем
+\[
+ \frac{1}{J}\frac{\partial J}{\partial t}
+ =\tr H_{px}+
+   \tr\left(H_{pp}\frac{\partial^2 S}{\partial x^2}\right).
+\]
+Последний след входит в уравнение для амплитуды, так что
+\[
+ \frac{\partial\varphi}{\partial t}
+ +\frac12\left(\frac{1}{J}\frac{\partial J}{\partial t}
+                -\tr H_{px}\right)\varphi=0 .
+\]
+При $J>0$ умножаем на $\sqrt J$ и объединяем первые два члена
+в производную произведения:
+\[
+ \frac{\partial}{\partial t}(\sqrt J\,\varphi)
+ =\frac12\tr H_{px}\,\sqrt J\,\varphi .
+\]
+Отсюда
+\[
+ \varphi(t,\alpha)=\varphi^0(\alpha)
+   \sqrt{\frac{J(0,\alpha)}{J(t,\alpha)}}\,
+   \exp\left(\int_0^t \frac12\tr H_{px}(x(s,\alpha),p(s,\alpha))\dd s\right).
+\]
+Здесь $\varphi^0(\alpha)=\varphi(0,\alpha)$, а $J(0,\alpha)$~---
+значение якобиана построенной поверхности при $t=0$.
+Решив оба уравнения, получаем
+$\widehat H\bigl(\ee^{\ii S(x)/h}\varphi(x)\bigr)=O(h^2)$.
+
+\Needspace{15\baselineskip}
+\topic{Фокальная точка}{\at{Ks_j6QaMPJ4}{8450}{2:20:50}}
+Даже при поперечности в начальных точках траектория может
+вернуться к начальному значению $x$. На рисунке над $x^0$
+лежат две точки траектории с разными $p$, а в точке поворота
+(фокальной точке) проекция на $x$ вырождается, $J=0$.
+В её окрестности фазу на всей этой части поверхности
+нельзя задать однозначно как $S(x)$.
+
+\begin{center}
+\begin{minipage}{.8\linewidth}
 \centering
-\begin{tikzpicture}[>=Stealth,scale=.9]
- \begin{scope}
-  \draw[->] (0,0)--(-1.15,-.8) node[below] {$x_1$};
-  \draw[->] (0,0)--(2.4,0) node[right] {$x_n$};
-  \draw[->] (0,0)--(-.38,1.85) node[above] {$p_1$};
-  \draw[->] (0,0)--(.04,2) node[above] {$p_n$};
-  \draw[thick] (.08,.34) .. controls (.24,1.1) and (.15,1.72) .. (.43,1.95);
-  \draw[->] (.16,.55) .. controls (.7,.53) and (1.52,1.16) .. (2.08,.82);
-  \draw[->] (.24,.86) .. controls (.86,1.04) and (1.67,1.61) .. (2.18,1.08);
-  \draw[->] (.27,1.22) .. controls (.9,1.8) and (1.69,1.97) .. (2.18,1.35);
-  \draw (.43,1.95) .. controls (1.25,2.2) and (1.82,2.62) .. (2.18,1.35)
-   .. controls (2.37,1.12) and (2.48,.88) .. (2.51,.67)
-   .. controls (1.42,.89) and (.57,.32) .. (.08,.34);
-  \node at (1.39,2.15) {$\Lambda^n$};
-  \node at (1.62,.42) {$\Lambda^{n-1}$};
- \end{scope}
- \begin{scope}[xshift=5.2cm]
-  \draw[->] (-.8,0)--(2.6,0) node[right] {$x$};
-  \draw[->] (0,-.3)--(0,1.95) node[above] {$p$};
-  \draw[densely dashed] (.75,0)--(.75,1.6);
-  \draw[thick] (.2,.43) .. controls (2.56,.4) and (2.88,1.7) .. (.3,1.6);
-  \fill (.75,.45) circle (1.2pt) (.75,1.59) circle (1.2pt);
-  \node[below] at (.75,0) {$x^0$};
- \end{scope}
+\begin{tikzpicture}[>=Stealth]
+ \draw[->] (-.85,0)--(2.9,0) node[right] {$x$};
+ \draw[->] (0,-.52)--(0,1.92) node[above] {$p$};
+ \draw[densely dashed] (.64,0)--(.64,1.7);
+ \draw[thick] (.18,.44)
+   .. controls (1.12,.42) and (2.28,.6) .. (2.34,1.01)
+   .. controls (2.44,1.48) and (1.28,1.61) .. (.18,1.49);
+ \fill (.64,.448) circle (1.2pt) (.64,1.52) circle (1.2pt);
+ \node[below] at (.64,0) {$x^0$};
 \end{tikzpicture}
-\caption{Характеристики на лагранжевой поверхности и потеря
-однозначности проекции. По доске в
-\at{Ks_j6QaMPJ4}{8560}{2:22:40}.}
-\end{figure}
+\captionof{figure}{Траектория у фокальной точки.
+По доске в \at{Ks_j6QaMPJ4}{8605}{2:23:25}.}
+\end{minipage}
+\end{center}
+
+Если проекция на $p$ в этой окрестности диффеоморфна, применяем
+к уравнению преобразование Фурье и строим ВКБ-решение в
+переменной $p$. Обратное преобразование Фурье даёт решение
+в исходной переменной. При $n>1$ возможны смешанные
+координатные плоскости, например $(x_1,p_2)$ или $(x_2,p_1)$
+при $n=2$.
+
+\begin{lemma}[Арнольда]
+В окрестности каждой точки лагранжева поверхность
+диффеоморфно проецируется на некоторую координатную
+плоскость $(x^J,p^I)$, где
+$I\sqcup J=\{1,\ldots,n\}$ \at{Ks_j6QaMPJ4}{8710}{2:25:10}.
+\end{lemma}
 
 \sessionsection{Лекция 4. Графики, замыкание и сопряжение}
 \record{25 сентября}{HFKXR_j7aA4}
