@@ -3676,26 +3676,29 @@ $Q\colon L^2(X,\dd\mu)\to\Hh$, для которых
  A=QM_\alpha Q^{-1}.
 \]
 Здесь $X=\bigsqcup_{k=1}^N\RR_k$, $N\le\infty$,~---
-дизъюнктное объединение вещественных прямых. На каждой
+дизъюнктное объединение прямых. На каждой
 прямой $\RR_k$ задана конечная борелевская мера
 $\mu_k=\mu|_{\RR_k}$ и $\alpha(x)=x$.
-Оператор $M_\alpha$ задан на функциях $f\in L^2(X,\dd\mu)$,
-для которых $\alpha f\in L^2(X,\dd\mu)$.
+Оператор $M_\alpha f=\alpha f$ задан на функциях
+$f\in L^2(X,\dd\mu)$, для которых $\alpha f\in L^2(X,\dd\mu)$.
 \end{theorem}
 
 \begin{proof}
-Преобразование Кэли в этой лекции имеет вид
+Берём преобразование Кэли.
 \[
- \gamma(x)=\frac{x-\ii}{x+\ii},\qquad
- K(A)=(A-\ii\id)(A+\ii\id)^{-1}
-     =\id-2\ii(A+\ii\id)^{-1}.
+ \begin{gathered}
+ z=\gamma(x)=\frac{x-\ii}{x+\ii},\qquad
+ \widetilde\eta=\gamma^{-1},\\
+ U=K(A)=(A-\ii\id)(A+\ii\id)^{-1}=\id-2\ii(A+\ii\id)^{-1}.
+ \end{gathered}
 \]
 Отображение $\gamma$ переводит $\RR$ на $S^1\setminus\{1\}$,
 причём $\gamma(x)\to1$ при $x\to\pm\infty$.
-Применим теорему~\ref{thm:unitary-spectral-model} к
-$U=K(A)$ и получим меры $\nu_k$ и отображения $W_k$.
-Перенесём меры на прямые по правилу
+Применяем теорему~\ref{thm:unitary-spectral-model} к унитарному
+$U$ и получаем окружности $S^1_k$ с мерами $\nu_k$ и
+отображения $W_k$. Переносим меры на прямые.
 \[
+ \mu_k=\widetilde\eta^*\nu_k,\qquad
  \mu_k(\Omega)=\nu_k(\gamma(\Omega))
  \qquad(\Omega\subset\RR_k\text{ борелевское}).
 \]
@@ -3723,9 +3726,9 @@ $U=K(A)$ и получим меры $\nu_k$ и отображения $W_k$.
 \at{FS6gSuiV8Ew}{3100}{51:40}.
 Хотим определить
 $\Psi_k\colon L^2(\RR_k,\dd\mu_k)\to L^2(S^1_k,\dd\nu_k)$
-по правилу $\Psi_k f(z)=f(\gamma^{-1}(z))$. Формула
+по правилу $\Psi_k f(z)=f(\widetilde\eta(z))$. Формула
 задаёт класс в $L^2(S^1_k,\dd\nu_k)$, если $\nu_k(\{1\})=0$,
-поскольку $\gamma^{-1}$ определена вне точки $1$.
+поскольку $\widetilde\eta$ определена вне точки $1$.
 
 \at{FS6gSuiV8Ew}{3400}{56:40}.
 Если $\nu_k(\{1\})>0$, то для
@@ -3736,14 +3739,14 @@ $\norm g^2=\nu_k(\{1\})>0$ и $M_zg=g$.
 \[
  Uh=UW_kg=W_kM_zg=W_kg=h.
 \]
-Но $U-\id=-2\ii(A+\ii\id)^{-1}$ имеет нулевое ядро, так
-как резольвента $A$ в точке $-\ii$ инъективна.
+Значит, $1\in\sigma_p(U)$, и у $U-\id$ ненулевое ядро.
+Но $U-\id=-2\ii R_{-\ii}(A)$, а резольвента инъективна.
 Следовательно, $\nu_k(\{1\})=0$ и $\Psi_k$ определено.
 
 По замене переменной
 \[
- \int_{S^1_k}|f(\gamma^{-1}(z))|^2\dd\nu_k(z)
- =\int_{\RR_k}|f(x)|^2\dd\mu_k(x).
+ \int_{\RR_k}|f(x)|^2\dd\mu_k(x)
+ =\int_{S^1_k}|f(\widetilde\eta(z))|^2\dd\nu_k(z).
 \]
 Обратное отображение даётся подстановкой $z=\gamma(x)$,
 поэтому $\Psi_k$~--- полная изометрия. Полагаем
@@ -3831,12 +3834,12 @@ $K(M_x)=\Psi_k^{-1}M_z\Psi_k$.
 \end{center}
 В графике $K(M_x)$ столбец имеет вид
 $\binom{(x+\ii)f}{(x-\ii)f}$ при $f\in\Dom(M_x)$.
-Полагаем $g=(x+\ii)f$, так что
+Полагаем $g(x)=(x+\ii)f(x)$. Так как $\gamma(\widetilde\eta(z))=z$,
 \[
  \binom{(x+\ii)f}{(x-\ii)f}
-   =\binom{g}{\gamma(x)g}
-   =\binom{\Psi_k^{-1}\Psi_k g}
-          {\Psi_k^{-1}(z\Psi_k g)} .
+   =\binom{g(x)}{\gamma(x)g(x)}
+   =\binom{\Psi_k^{-1}\bigl(g(\widetilde\eta(z))\bigr)}
+          {\Psi_k^{-1}\bigl(zg(\widetilde\eta(z))\bigr)} .
 \]
 Параметр $g$ пробегает $\operatorname{Im}(M_x+\ii\id)$.
 Это всё $L^2(\RR_k,\dd\mu_k)$, поскольку для любого
@@ -3847,16 +3850,19 @@ $L^2(S^1_k,\dd\nu_k)$. Получаем
  G(K(M_x))=(\Psi_k^{-1}\oplus\Psi_k^{-1})G(M_z).
 \]
 
-На каждом $\Hh_k$ получаем
-\[
- K(A)|_{\Hh_k}
- =W_kM_zW_k^{-1}
- =W_k\Psi_k K(M_x)\Psi_k^{-1}W_k^{-1}
- =Q_k K(M_x)Q_k^{-1}.
-\]
+Полагаем $\Psi=\bigoplus_k\Psi_k$. На каждой компоненте
+$K(M_x)=\Psi_k^{-1}M_z\Psi_k$.
 Множители $1/(x+\ii)$ и $x/(x+\ii)$ ограничены по модулю
 единицей на всех прямых. Поэтому то же вычисление применимо
-на прямой сумме и даёт $K(A)=QK(M_\alpha)Q^{-1}$.
+на прямой сумме и даёт $K(M_\alpha)=\Psi^{-1}M_\eta\Psi$.
+По теореме~\ref{thm:unitary-spectral-model}
+\[
+ \begin{aligned}
+ U=K(A)&=WM_\eta W^{-1}\\
+       &=W\Psi K(M_\alpha)\Psi^{-1}W^{-1}
+        =QK(M_\alpha)Q^{-1},\qquad Q=W\Psi.
+ \end{aligned}
+\]
 По лемме~\ref{lem:cayley-similarity} получаем
 $A=QM_\alpha Q^{-1}$ с тем же $Q$
 (\at{_1hZ-eGwomQ}{1020}{часть~2, 17:00}).
