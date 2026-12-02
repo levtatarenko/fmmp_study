@@ -5530,11 +5530,20 @@ $u\in\Dom(M_{|p|^2})$ и $M_{|p|^2}u=v$.
 \item \textit{Включение справа налево.}
 Условия $g,|p|^2g\in L^2$ равносильны условию $(1+|p|^2)g\in L^2$.
 Поэтому $\mathcal F^{-1}\Dom(M_{|p|^2})=H^2(\RR^n)$.
-Для $g\in\Dom(M_{|p|^2})$ приблизим $f=\mathcal F^{-1}g$ функциями
-$f_k\in C_0^\infty(\RR^n)$ в $H^2$. Для этого умножаем $f$ на
-$\chi(x/R)$, где $\chi\in C_0^\infty$ равна $1$ в окрестности нуля,
-затем сглаживаем свёрткой. Оба шага сходятся в $H^2$ по формуле Лейбница
-и сходимости сглаживания в $L^2$ для производных до второго порядка.
+Пусть $g\in\Dom(M_{|p|^2})$ и $f=\mathcal F^{-1}g$.
+Берём $u_R(x)=\chi(x/R)f(x)$, где $\chi\in C_0^\infty(\RR^n)$ равна $1$
+в окрестности нуля. По формуле Лейбница и теореме о мажорируемой
+сходимости $u_R\to f$ в $H^2$ при $R\to\infty$.
+Сглаживаем $u_R$ свёрткой с ядром
+\[
+ \eta_\varepsilon(x)=\varepsilon^{-n}\eta(x/\varepsilon),\qquad
+ 0\le\eta\in C_0^\infty(\RR^n),\qquad \int_{\RR^n}\eta(x)\dd x=1.
+\]
+При фиксированном $R$ имеем $u_R*\eta_\varepsilon\in C_0^\infty(\RR^n)$ и
+$D^\alpha(u_R*\eta_\varepsilon)=(D^\alpha u_R)*\eta_\varepsilon\to D^\alpha u_R$
+в $L^2$ при $\varepsilon\downarrow0$ для $|\alpha|\le2$ по непрерывности
+сдвигов в $L^2$. Выбирая сначала $R$, затем $\varepsilon$, получаем
+$f_k\in C_0^\infty(\RR^n)$ с $\norm{f_k-f}_{H^2}<1/k$.
 В норме $H^2$ с весом $(1+|p|^2)^2$ имеем
 \[
  \int_{\RR^n}(1+|p|^4)|\mathcal F(f_k-f)(p)|^2\dd p
