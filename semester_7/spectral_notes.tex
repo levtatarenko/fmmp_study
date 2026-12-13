@@ -4388,16 +4388,17 @@ $D(A_0)=\mathcal D$ и
 \[
  \frac{\dd}{\dd t}U(t)f=\ii U(t)A_0 f.
 \]
-Достаточно взять $f=v_\varphi$. Замена $\tau=t+s$ даёт
-\[
- U(t)v_\varphi
- =\int_\RR\varphi(s)U(t+s)v\,\dd s
- =\int_\RR\varphi(\tau-t)U(\tau)v\,\dd\tau.
-\]
-Производная равна $\int_\RR-\varphi'(\tau-t)U(\tau)v\,\dd\tau$.
-С другой стороны, $\ii U(t)A_0v_\varphi=U(t)v_{-\varphi'}$.
-После той же замены переменной получаем тот же интеграл.
-Оба равенства переносятся на конечные линейные комбинации.
+Для $f=v_\varphi$ используем групповое свойство и замену $\tau=t+s$
+(\at{3zjYYB-o4Kk}{370}{6:10}).
+\begin{align*}
+ \frac{\dd}{\dd t}U(t)v_\varphi
+ &=\frac{\dd}{\dd t}\int_\RR\varphi(s)U(t+s)v\,\dd s\\
+ &=\frac{\dd}{\dd t}\int_\RR\varphi(\tau-t)U(\tau)v\,\dd\tau\\
+ &=\int_\RR(-\varphi'(\tau-t))U(\tau)v\,\dd\tau\\
+ &=\int_\RR(-\varphi'(s))U(t+s)v\,\dd s\\
+ &=U(t)v_{-\varphi'}=\ii U(t)A_0v_\varphi.
+\end{align*}
+Для конечных линейных комбинаций равенство следует по линейности.
 \item[(b)] $\mathcal D$ инвариантно относительно $A_0$ и всех $U(t)$
 (\at{3zjYYB-o4Kk}{450}{7:30}).
 При действии $A_0$ функция $\varphi$ заменяется на $-\varphi'/\ii$,
