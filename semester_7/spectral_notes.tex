@@ -4054,6 +4054,442 @@ $A=QM_\alpha Q^{-1}$ с тем же $Q$
 Компактный оператор переводит слабо сходящуюся к нулю последовательность $u_n$ в последовательность $Bu_n$, сходящуюся к нулю по норме. Поэтому условие $(A-\lambda I)u_n\to0$ равносильно условию $(A+B-\lambda I)u_n\to0$. По теореме~\ref{thm:weyl-essential-spectrum} существенные спектры совпадают.
 \end{proof}
 
+\sessionsection{Лекция 14. Дискретный спектр. Унитарные группы}
+\record{11 декабря}{sU6r6aSv8oc}
+
+\topic{Дискретный спектр}{\at{sU6r6aSv8oc}{0}{0:00}}
+\begin{proposition}
+Точки дискретного спектра самосопряжённого оператора $A$~---
+собственные значения конечной кратности.
+\end{proposition}
+\begin{proof}
+Пусть $\lambda\in\sigma_{\mathrm{discr}}(A)$. Тогда
+$\Pi_{(\lambda-\varepsilon,\lambda+\varepsilon)}\ne0$ при каждом $\varepsilon>0$,
+а при некотором $\varepsilon_0>0$
+\[
+ \operatorname{rk}\Pi_{(\lambda-\varepsilon_0,\lambda+\varepsilon_0)}=k<\infty.
+\]
+В спектральной модели
+\[
+ \Pi_{(\lambda-\varepsilon,\lambda+\varepsilon)}
+ =Q M_{\chi_{\{|\alpha-\lambda|<\varepsilon\}}}Q^{-1}.
+\]
+Образ оператора умножения состоит из функций, равных нулю почти всюду
+вне множества $\{|\alpha-\lambda|<\varepsilon\}$. Преобразование $Q$
+фиксировано, поэтому при $\varepsilon_1<\varepsilon_2$
+\[
+ \operatorname{Im}\Pi_{(\lambda-\varepsilon_1,\lambda+\varepsilon_1)}
+ \subset\operatorname{Im}\Pi_{(\lambda-\varepsilon_2,\lambda+\varepsilon_2)}.
+\]
+При уменьшении $\varepsilon$ ранг не возрастает. Для
+$0<\varepsilon<\varepsilon_0$ он принимает целые значения от $1$ до $k$,
+поэтому при всех достаточно малых $\varepsilon$ имеет одно и то же
+значение $n$. Вложенные образы одинаковой конечной размерности совпадают.
+
+Характеристические функции $(\lambda-1/j,\lambda+1/j)$ поточечно сходятся
+к $\chi_{\{\lambda\}}$ и ограничены единицей. По теореме о функциональном
+исчислении
+\[
+ \Pi_{(\lambda-1/j,\lambda+1/j)}\xrightarrow{\mathrm{s}}\Pi_{\{\lambda\}}.
+\]
+На каждом векторе $\varphi$ стабилизировавшегося образа левый
+проектор при больших $j$ даёт $\varphi$. Следовательно,
+$\Pi_{\{\lambda\}}\varphi=\varphi$. В частности, можно взять
+$\varphi\ne0$, поскольку $n\ge1$. Образ $\Pi_{\{\lambda\}}$ есть
+собственное подпространство для $\lambda$. Оно содержится в образе
+$\Pi_{(\lambda-\varepsilon_0,\lambda+\varepsilon_0)}$, поэтому имеет конечную размерность.
+\end{proof}
+
+\topic{Норма резольвенты}{\at{sU6r6aSv8oc}{900}{15:00}}
+\begin{proposition}
+Если $A$ самосопряжён и $z\in\rho(A)$, то
+\[
+ \norm{(A-zI)^{-1}}=\frac1{d(z,\sigma(A))}.
+\]
+\end{proposition}
+\begin{proof}
+Для $f(\lambda)=(\lambda-z)^{-1}$ функциональное исчисление даёт
+$f(A)=(A-zI)^{-1}$. Норма равна максимуму $|f(\lambda)|$ по $\sigma(A)$,
+то есть обратному расстоянию от $z$ до спектра.
+\end{proof}
+\begin{corollary}
+Пусть $u\in D(A)$, $\norm u=1$ и $\norm{(A-zI)u}\le\varepsilon$.
+Тогда найдётся $\lambda\in\sigma(A)$, для которого $|z-\lambda|\le\varepsilon$.
+\end{corollary}
+\begin{proof}
+При $z\in\sigma(A)$ берём $\lambda=z$. Если $z\in\rho(A)$, то
+$w=(A-zI)u\ne0$ и
+\[
+ \norm{(A-zI)^{-1}}
+ =\sup_{x\ne0}\frac{\norm{(A-zI)^{-1}x}}{\norm x}
+ \ge \frac{\norm{(A-zI)^{-1}w}}{\norm w}
+ =\frac{1}{\norm w}\ge\frac{1}{\varepsilon}.
+\]
+По формуле для нормы резольвенты $d(z,\sigma(A))\le\varepsilon$.
+\end{proof}
+
+\topic{Функциональное исчисление через резольвенту}{\at{sU6r6aSv8oc}{1500}{25:00}}
+\begin{proposition}
+Пусть $A$ самосопряжён и $f\in C_b(\RR)$. Тогда
+\[
+ f(A)=\operatorname*{s-lim}_{\varepsilon\downarrow0}
+ \frac1{2\pi\ii}\int_\RR f(\lambda)
+ \bigl[(A-(\lambda+\ii\varepsilon)I)^{-1}
+       -(A-(\lambda-\ii\varepsilon)I)^{-1}\bigr]\dd\lambda.
+\]
+Если $f$ равномерно непрерывна на $\RR$, предел существует по операторной норме.
+\end{proposition}
+\begin{proof}
+Сначала вычислим скалярный интеграл. После вычитания дробей и замены
+$\lambda=x+\varepsilon t$ имеем
+\begin{align*}
+ f_\varepsilon(x)
+ &=\frac{1}{2\pi\ii}\int_\RR f(\lambda)
+ \left(\frac1{x-\lambda-\ii\varepsilon}-
+       \frac1{x-\lambda+\ii\varepsilon}\right)\dd\lambda\\
+ &=\frac{\varepsilon}{\pi}\int_\RR
+     \frac{f(\lambda)}{(x-\lambda)^2+\varepsilon^2}\dd\lambda
+  =\frac1\pi\int_\RR\frac{f(x+\varepsilon t)}{1+t^2}\dd t.
+\end{align*}
+Интегралы по конечным отрезкам в операторной формуле соответствуют
+скалярным интегралам по тем же отрезкам через функциональное исчисление.
+При расширении отрезков скалярные интегралы сходятся поточечно и
+ограничены по модулю величиной $\norm f_\infty$, поскольку
+$\pi^{-1}\int_\RR(1+t^2)^{-1}\dd t=1$. Поэтому операторный интеграл
+сходится в сильном смысле к $f_\varepsilon(A)$.
+
+При фиксированном $x$ подынтегральная функция в последней формуле
+сходится к $f(x)/(1+t^2)$. Хвост оценивается интегралом от
+$\norm f_\infty/(1+t^2)$ независимо от $\varepsilon$. Отсюда
+$f_\varepsilon(x)\to f(x)$ и $\norm{f_\varepsilon}_\infty\le\norm f_\infty$.
+По теореме~\ref{thm:bounded-borel-calculus-self-adjoint} $f_\varepsilon(A)\to f(A)$
+в сильном операторном смысле.
+
+Для сходимости по норме используем оценку
+\[
+ \norm{f(A)-f_\varepsilon(A)}
+ \le \sup_{x\in\RR}\left|
+ \frac1\pi\int_\RR\frac{f(x)-f(x+\varepsilon t)}{1+t^2}\dd t\right|.
+\]
+Сначала выбираем $N$ так, чтобы хвост при $|t|>N$ был сколь угодно мал
+равномерно по $x$ и $\varepsilon$. Для этого достаточно ограничить
+числитель величиной $2\norm f_\infty$. Затем при $|t|\le N$ уменьшаем
+$\varepsilon$, чтобы по равномерной непрерывности $f$ разность
+$|f(x)-f(x+\varepsilon t)|$ была сколь угодно мала для всех $x$.
+\end{proof}
+Для этой формулы достаточно знать резольвенту. Спектральную меру и
+унитарное отображение $Q$ для вычисления строить не требуется.
+
+\topic{Унитарные однопараметрические группы}{\at{sU6r6aSv8oc}{2700}{45:00}}
+Пусть $A$ самосопряжён в сепарабельном гильбертовом пространстве $\Hh$.
+Для $f_t(x)=e^{\ii tx}$ функциональное исчисление даёт
+$U(t)=f_t(A)=e^{\ii tA}$.
+\begin{theorem}\label{thm:unitary-group-from-generator}
+Семейство $U(t)=e^{\ii tA}$ обладает следующими свойствами.
+\begin{enumerate}
+\item $U(t)$ унитарен при $t\in\RR$ и $U(t+s)=U(t)U(s)$.
+\item $\operatorname*{s-lim}_{t\to0}U(t)=I$.
+\item Для $v\in D(A)$ существует предел
+\[
+ \lim_{t\to0}\frac{U(t)v-v}{t}=\ii Av.
+\]
+\item Если этот предел существует, то $v\in D(A)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item По свойствам сопряжения и произведения функций от $A$
+\[
+ U(t)^*U(t)=e^{-\ii tA}e^{\ii tA}=I,\qquad
+ U(t)U(s)=e^{\ii(t+s)A}=U(t+s).
+\]
+Также $U(t)U(t)^*=I$.
+\item Функции $e^{\ii tx}$ поточечно сходятся к $1$ при $t\to0$
+и имеют модуль $1$. Применяем теорему о функциональном исчислении.
+\item Положим $g_t(x)=(e^{\ii tx}-1)/t-\ii x$. В спектральной модели
+$A=QM_\alpha Q^{-1}$, поэтому для $u=Q^{-1}v\in D(M_\alpha)$ получаем
+\[
+ \left\|\frac{U(t)v-v}{t}-\ii Av\right\|^2
+ =\int_X |g_t(\alpha(x))|^2|u(x)|^2\dd\mu(x).
+\]
+При каждом фиксированном $x\in\RR$ имеем $g_t(x)\to0$. Для оценки используем
+\[
+ |e^{\ii tx}-1|^2=(\cos(tx)-1)^2+\sin^2(tx)
+   =4\sin^2(tx/2)\le t^2x^2.
+\]
+Поэтому $|g_t(x)|^2\le4x^2$, а $4|\alpha u|^2$ интегрируема,
+так как $u\in D(M_\alpha)$. По теореме Лебега интеграл стремится к нулю.
+\item На векторах, для которых разностное отношение имеет предел,
+определим
+\[
+ Bv=\frac{1}{\ii}\lim_{t\to0}\frac{U(t)-I}{t}v.
+\]
+По предыдущему пункту $B\supset A$. Для $u,v\in D(B)$
+\begin{align*}
+ (Bu,v)
+ &=\frac{1}{\ii}\lim_{t\to0}\left(\frac{U(t)-I}{t}u,v\right)
+ =\frac{1}{\ii}\lim_{t\to0}\left(u,\frac{U(-t)-I}{t}v\right)\\
+ &=\lim_{t\to0}\left(u,\frac{1}{\ii}\frac{U(-t)-I}{-t}v\right)
+ =(u,Bv).
+\end{align*}
+В последнем пределе параметр $-t$ также стремится к нулю. Значит,
+$B$ симметричен и, как симметричное расширение самосопряжённого $A$,
+совпадает с $A$.
+\end{enumerate}
+\end{proof}
+
+\topic{Теорема Стоуна}{\at{sU6r6aSv8oc}{4800}{1:20:00}}
+\begin{definition}
+Семейство $U(t)$, $t\in\RR$, называется сильно непрерывной унитарной
+группой, если каждый $U(t)$ унитарен, $U(t+s)=U(t)U(s)$ и
+$U(t)\xrightarrow{\mathrm{s}} I$ при $t\to0$.
+\end{definition}
+Из группового свойства следует сильная непрерывность в любой точке,
+поскольку $U(t+\varepsilon)v-U(t)v=U(t)(U(\varepsilon)v-v)$.
+
+\begin{theorem}[Стоуна]\label{thm:stone}
+Если $U(t)$~--- сильно непрерывная унитарная группа, то существует
+самосопряжённый оператор $A$, для которого $U(t)=e^{\ii tA}$.
+\end{theorem}
+\paragraph{Начало доказательства.}
+Для $v\in\Hh$ и $\varphi\in C_0^\infty(\RR)$ положим
+\[
+ v_\varphi=\int_\RR\varphi(t)U(t)v\,\dd t.
+\]
+Это интеграл Римана от непрерывной функции со значениями в $\Hh$.
+Финитность $\varphi$ позволяет интегрировать по конечному отрезку.
+Обозначим через $\mathcal D$ множество конечных линейных комбинаций
+таких векторов.
+
+\begin{enumerate}
+\item \emph{Плотность $\mathcal D$ в $\Hh$.}
+Выбираем неотрицательную $\chi\in C_0^\infty(\RR)$ с носителем в $[-1,1]$
+и интегралом $1$. Полагаем $\varphi_\varepsilon(t)=\varepsilon^{-1}\chi(t/\varepsilon)$.
+Тогда для $v_\varepsilon=v_{\varphi_\varepsilon}$ имеем
+\begin{align*}
+ \norm{v_\varepsilon-v}
+ &=\left\|\int_{-\varepsilon}^{\varepsilon}
+     \frac1\varepsilon\chi(t/\varepsilon)(U(t)-I)v\,\dd t\right\|\\
+ &\le \max_{|t|\le\varepsilon}\norm{(U(t)-I)v}
+       \int_{-\varepsilon}^{\varepsilon}\frac1\varepsilon\chi(t/\varepsilon)\,\dd t
+ \longrightarrow0.
+\end{align*}
+Интеграл равен $1$, а максимум стремится к нулю по сильной непрерывности.
+\item \emph{Определение $A_0$ на $\mathcal D$.}
+По групповому свойству и замене $\tau=t+s$ в первом интеграле
+\begin{align*}
+ \frac{U(t)-I}{t}v_\varphi
+ &=\frac1t\int_\RR \varphi(s)U(t+s)v\,\dd s
+   -\frac1t\int_\RR \varphi(s)U(s)v\,\dd s\\
+ &=\int_\RR\frac{\varphi(s-t)-\varphi(s)}{t}\,U(s)v\,\dd s
+ \longrightarrow v_{-\varphi'}.
+\end{align*}
+При малых $t$ подынтегральные функции имеют носители в одном отрезке.
+Разностное отношение сходится на нём равномерно к $-\varphi'$.
+Предел существует и для конечных линейных комбинаций. Определяем
+\[
+ D(A_0)=\mathcal D,\qquad
+ A_0v_\varphi=\frac{1}{\ii}v_{-\varphi'}
+  =\frac1{\ii}\lim_{t\to0}\frac{U(t)-I}{t}v_\varphi.
+\]
+Последняя формула определяет $A_0$ независимо от представления вектора
+в виде конечной линейной комбинации. Далее строим $A$ как замыкание $A_0$.
+\end{enumerate}
+
+\sessionsection{Лекция 15. Теорема Стоуна. Задача Коши}
+\record{11 декабря}{3zjYYB-o4Kk}
+Лекция проведена вместо семинара (\at{sU6r6aSv8oc}{6208}{1:43:28}).
+
+\topic{Окончание доказательства теоремы Стоуна}{\at{3zjYYB-o4Kk}{0}{0:00}}
+Продолжим доказательство теоремы~\ref{thm:stone}. Напомним, что
+$D(A_0)=\mathcal D$ и
+\[
+ A_0v_\varphi=\frac{1}{\ii}v_{-\varphi'}
+  =\frac{1}{\ii}\lim_{t\to0}\frac{U(t)-I}{t}v_\varphi.
+\]
+\paragraph{Свойства $A_0$.}
+\begin{enumerate}
+\item[(a)] Для $f\in D(A_0)$
+\[
+ \frac{\dd}{\dd t}U(t)f=\ii U(t)A_0 f.
+\]
+Достаточно взять $f=v_\varphi$. Замена $\tau=t+s$ даёт
+\[
+ U(t)v_\varphi
+ =\int_\RR\varphi(s)U(t+s)v\,\dd s
+ =\int_\RR\varphi(\tau-t)U(\tau)v\,\dd\tau.
+\]
+Производная равна $\int_\RR-\varphi'(\tau-t)U(\tau)v\,\dd\tau$.
+С другой стороны, $\ii U(t)A_0v_\varphi=U(t)v_{-\varphi'}$.
+После той же замены переменной получаем тот же интеграл.
+Оба равенства переносятся на конечные линейные комбинации.
+\item[(b)] $\mathcal D$ инвариантно относительно $A_0$ и всех $U(t)$
+(\at{3zjYYB-o4Kk}{450}{7:30}).
+При действии $A_0$ функция $\varphi$ заменяется на $-\varphi'/\ii$,
+при действии $U(t)$~--- на $\varphi(\,\cdot-t)$. Обе функции снова
+принадлежат $C_0^\infty(\RR)$.
+\item[(c)] $U(t)A_0 f=A_0U(t)f$ для $f\in\mathcal D$, поскольку
+дифференцирование $\varphi$ коммутирует со сдвигом
+(\at{3zjYYB-o4Kk}{540}{9:00}).
+\item[(d)] $A_0$ симметричен. Как и в доказательстве
+теоремы~\ref{thm:unitary-group-from-generator}, используем формулу
+для $A_0$ через предел и переносим $U(t)$ во второй сомножитель
+скалярного произведения, заменяя $t$ на $-t$
+(\at{3zjYYB-o4Kk}{630}{10:30}).
+\end{enumerate}
+
+\paragraph{Самосопряжённость замыкания (\at{3zjYYB-o4Kk}{720}{12:00}).}
+Положим $A=\overline{A_0}$. Докажем, что оба индекса дефекта равны нулю.
+Пусть $u\in\ker(A^*-\ii I)$. Для $v\in\mathcal D$ рассмотрим
+$g(t)=(U(t)v,u)$. По свойствам (a), (b), (c) и включению $A_0\subset A$
+\begin{align*}
+ g'(t)
+ &= (\ii U(t)A_0v,u)
+  =(\ii A_0U(t)v,u)\\
+ &= (U(t)v,-\ii A^*u)
+  = (U(t)v,u)=g(t).
+\end{align*}
+Важно, что дифференцируем $U(t)v$ с $v\in\mathcal D$.
+Решение уравнения имеет вид $g(t)=Ce^t$. Из унитарности $U(t)$
+следует $|g(t)|\le\norm v\norm u$ для всех $t\in\RR$, поэтому $C=0$.
+При $t=0$ получаем $(v,u)=0$ для всех $v\in\mathcal D$. По плотности
+$\mathcal D$ имеем $u=0$. Для $u\in\ker(A^*+\ii I)$ то же
+вычисление даёт $g'=-g$. Функция $Ce^{-t}$ ограничена на $\RR$
+лишь при $C=0$, и снова $u=0$. Замкнутый симметричный оператор
+$A$ с нулевыми индексами дефекта самосопряжён.
+
+\paragraph{Равенство $U(t)=e^{\ii tA}$ (\at{3zjYYB-o4Kk}{1405}{23:25}).}
+Положим $V(t)=e^{\ii tA}$ и для $v\in\mathcal D$ возьмём
+$h(t)=U(t)v-V(t)v$. По групповому свойству
+\[
+ \lim_{s\to0}\frac{V(t+s)-V(t)}{s}v
+ =\lim_{s\to0}\frac{V(s)-I}{s}V(t)v=\ii AV(t)v.
+\]
+Здесь $V(t)v\in D(A)$, поскольку тот же предел существует после записи
+$V(t+s)-V(t)=V(t)(V(s)-I)$ и применения
+теоремы~\ref{thm:unitary-group-from-generator} к $v\in D(A)$.
+Для первой части $h$ пользуемся (a) и (c). Так как $U(t)v\in\mathcal D$ и
+$A$ расширяет $A_0$, получаем
+\[
+ h'(t)=\ii U(t)A_0v-\ii AV(t)v
+      =\ii A\bigl(U(t)v-V(t)v\bigr)=\ii Ah(t).
+\]
+Следовательно,
+\[
+ \frac{\dd}{\dd t}\norm{h(t)}^2=(\ii Ah(t),h(t))+(h(t),\ii Ah(t))=0.
+\]
+Так как $h(0)=0$, получаем $U(t)v=V(t)v$ на $\mathcal D$.
+Оба оператора ограничены и $\mathcal D$ плотно, поэтому $U(t)=V(t)$ на $\Hh$.
+
+\topic{Проверка сильной непрерывности}{\at{3zjYYB-o4Kk}{2100}{35:00}}
+Для унитарной группы достаточно слабой непрерывности в нуле,
+то есть $(U(t)u,v)\to(u,v)$ для всех $u,v\in\Hh$. Действительно,
+\[
+ \norm{U(t)v-v}^2
+ =2\norm v^2-(U(t)v,v)-(v,U(t)v)\longrightarrow0.
+\]
+\begin{theorem}[Фон Неймана]
+Если $U(t)$~--- унитарная группа и для любых $u,v\in\Hh$ функция
+$t\mapsto(U(t)u,v)$ измерима, то $U(t)$ сильно непрерывна.
+\end{theorem}
+Теорема сформулирована без доказательства
+(\at{3zjYYB-o4Kk}{2400}{40:00}).
+
+\topic{Задача Коши в банаховом пространстве}{\at{3zjYYB-o4Kk}{2640}{44:00}}
+Пусть $X$~--- банахово пространство, $T$~--- замкнутый оператор в $X$.
+Рассмотрим задачу $\frac{\dd u}{\dd t}=-Tu$, $u(0)=u_0$.
+Искомый вид решения~--- $u(t)=e^{-tT}u_0$. Для ограниченного $T$
+экспоненту можно задать сходящимся по норме рядом. У неограниченного $T$
+при возведении в степень сужаются области определения. Поэтому для
+построения экспоненты используем формулу через резольвенту, по аналогии
+со скалярным пределом
+\[
+ e^{-tx}=\lim_{n\to\infty}\left(1+\frac{tx}{n}\right)^{-n}.
+\]
+Действительно, при $t>0$
+\[
+ \left(I+\frac{tT}{n}\right)^{-n}
+ =\left(\frac{n}{t}\right)^n
+ \left(T+\frac nt I\right)^{-n}.
+\]
+Для этого предполагаем, что $T$ замкнут и $D(T)$ плотно в $X$, а также
+\[
+ (-\infty,0)\subset\rho(T),\qquad
+ \norm{(T+\xi I)^{-1}}\le\frac1{\xi}\quad(\xi>0).
+\]
+При $\alpha=1/\xi$ условие на норму равносильно
+$\norm{(I+\alpha T)^{-1}}\le1$. При $\alpha=0$ берём $I$.
+
+\topic{Сходимость резольвентных приближений}{\at{3zjYYB-o4Kk}{3420}{57:00}}
+Положим
+\[
+ V_n(t)=\left(I+\frac{tT}{n}\right)^{-n}\quad(t>0),\qquad V_n(0)=I.
+\]
+\begin{enumerate}
+\item[(a)] $\norm{V_n(t)}\le1$. При $t>0$ операторная функция
+$V_n$ дифференцируема по норме в силу голоморфности резольвенты.
+Дифференцируя и пользуясь коммутированием резольвент, получаем
+\[
+ V_n'(t)=-T\left(I+\frac{tT}{n}\right)^{-n-1}\in\mathcal L(X).
+\]
+\item[(b)] При фиксированном $n$ имеем $V_n(t)\xrightarrow{\mathrm{s}} I$
+при $t\downarrow0$ (\at{3zjYYB-o4Kk}{3660}{1:01:00}).
+Для $u\in D(T)$
+\[
+ \norm{(I+tT)^{-1}u-u}
+ =\norm{(I+tT)^{-1}\bigl[u-(I+tT)u\bigr]}
+ \le t\norm{Tu}\longrightarrow0.
+\]
+Поскольку $\norm{(I+tT)^{-1}}\le1$ и $D(T)$ плотно, сходимость
+имеет место на всём $X$. Для перехода к степеням используем сильную
+сходимость произведений.
+В качестве упражнений оставлены два факта
+(\at{3zjYYB-o4Kk}{3780}{1:03:00}, \at{3zjYYB-o4Kk}{4080}{1:08:00}).
+Если $S_k\xrightarrow{\mathrm{s}} S$ и $T_k\xrightarrow{\mathrm{s}}T$,
+то $T_kS_k\xrightarrow{\mathrm{s}}TS$. Для равномерно ограниченных
+операторов достаточно проверить сильную сходимость на плотном подмножестве.
+\item[(c)] При каждом $t\ge0$ существует сильный предел
+$V_n(t)$ при $n\to\infty$ (\at{3zjYYB-o4Kk}{4200}{1:10:00}).
+Пусть $t>0$ и $u\in D(T^2)$. Сначала отступаем от концов отрезка
+и используем формулу Ньютона--Лейбница.
+\begin{align*}
+ V_n(t)u-V_m(t)u
+ &=\lim_{\varepsilon\downarrow0}
+   [V_m(\varepsilon)V_n(t-\varepsilon)
+     -V_m(t-\varepsilon)V_n(\varepsilon)]u\\
+ &=\lim_{\varepsilon\downarrow0}\int_\varepsilon^{t-\varepsilon}
+     \frac{\dd}{\dd s}[V_m(t-s)V_n(s)u]\,\dd s.
+\end{align*}
+В силу (a) после дифференцирования получаем
+\begin{align*}
+ &-V_m'(t-s)V_n(s)u+V_m(t-s)V_n'(s)u\\
+ &\quad=\left(I+\frac{t-s}{m}T\right)^{-m-1}
+         \left(I+\frac{s}{n}T\right)^{-n-1}\\[-2pt]
+ &\qquad\phantom{={}}\cdot
+    \left[\left(I+\frac{s}{n}T\right)Tu
+         -\left(I+\frac{t-s}{m}T\right)Tu\right]\\
+ &\quad=\left(\frac{s}{n}-\frac{t-s}{m}\right)
+   \left(I+\frac{t-s}{m}T\right)^{-m-1}
+   \left(I+\frac{s}{n}T\right)^{-n-1}T^2u .
+\end{align*}
+Члены $Tu$ сократились. По (b) последнее выражение непрерывно
+до концов отрезка. Поэтому можно перейти к интегралу от $0$ до $t$.
+Из оценки норм резольвентных множителей получаем
+\begin{align*}
+ \norm{V_n(t)u-V_m(t)u}
+ &\le\norm{T^2u}\int_0^t\left(\frac{s}{n}+\frac{t-s}{m}\right)\dd s\\
+ &=\norm{T^2u}\frac{t^2}{2}\left(\frac1n+\frac1m\right).
+\end{align*}
+Таким образом, последовательность фундаментальна на $D(T^2)$.
+Плотность следует из того, что $(I+T)^{-1}$ переводит плотное
+$D(T)$ в $D(T^2)$, а его образ на всём $X$ равен плотному $D(T)$.
+Так как $\norm{V_n(t)}\le1$, фундаментальность переносится на всё $X$.
+Полнота $X$ даёт сильный предел. При $t=0$ все $V_n(0)=I$.
+\end{enumerate}
+На этом построение остановлено до следующей лекции
+(\at{3zjYYB-o4Kk}{4920}{1:22:00}).
+
+
 \Needspace{10\baselineskip}
 \part{Семинары}
 \setcounter{section}{0}
