@@ -4152,11 +4152,14 @@ $d(z,\sigma(A))\le\varepsilon$.
  \bigl[(A-(\lambda+\ii\varepsilon)I)^{-1}
        -(A-(\lambda-\ii\varepsilon)I)^{-1}\bigr]\dd\lambda.
 \]
-Если $f$ равномерно непрерывна на $\RR$, предел существует по операторной норме.
+Здесь $\varepsilon>0$, а интеграл по $\RR$ понимается как сильный предел
+интегралов по $[-R,R]$ при $R\to\infty$. Если $f$ равномерно непрерывна
+на $\RR$, предел при $\varepsilon\to0$ существует по операторной норме.
 \end{proposition}
 \begin{proof}
-Сначала вычислим скалярный интеграл. После вычитания дробей и замены
-$\lambda=x+\varepsilon t$ имеем
+\emph{(a) Сильный предел} (\at{sU6r6aSv8oc}{1715}{28:35}).
+Пусть $\varepsilon>0$. Скалярная функция, соответствующая правой части
+до взятия предела по $\varepsilon$, имеет вид
 \begin{align*}
  f_\varepsilon(x)
  &=\frac{1}{2\pi\ii}\int_\RR f(\lambda)
@@ -4166,34 +4169,60 @@ $\lambda=x+\varepsilon t$ имеем
      \frac{f(\lambda)}{(x-\lambda)^2+\varepsilon^2}\dd\lambda
   =\frac1\pi\int_\RR\frac{f(x+\varepsilon t)}{1+t^2}\dd t.
 \end{align*}
-В спектральной модели (теорема~\ref{thm:self-adjoint-spectral-model})
-интегрирование резольвент по конечному отрезку сводится к интегрированию
-их множителей по тому же отрезку. При расширении отрезков скалярные
-интегралы сходятся поточечно и ограничены по модулю величиной
-$\norm f_\infty$, поскольку $\pi^{-1}\int_\RR(1+t^2)^{-1}\dd t=1$.
-По пункту~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
-операторный интеграл сходится сильно к $f_\varepsilon(A)$.
+В последнем равенстве сделана замена $\lambda=x+\varepsilon t$.
 
-При фиксированном $x$ подынтегральная функция в последней формуле
-сходится к $f(x)/(1+t^2)$. Хвост оценивается интегралом от
-$\norm f_\infty/(1+t^2)$ независимо от $\varepsilon$. Отсюда
-$f_\varepsilon(x)\to f(x)$ и $\norm{f_\varepsilon}_\infty\le\norm f_\infty$.
-По пункту~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
-$f_\varepsilon(A)\to f(A)$
-в сильном операторном смысле.
+Поясним, в каком смысле операторный интеграл равен $f_\varepsilon(A)$.
+Сначала заменим $\RR$ на $[-R,R]$ и обозначим соответствующий
+скалярный интеграл через $f_{\varepsilon,R}(x)$. В спектральной модели
+(теорема~\ref{thm:self-adjoint-spectral-model}) резольвенты под интегралом
+заменяются операторами умножения на $(\alpha-\lambda\mp\ii\varepsilon)^{-1}$.
+Поэтому интеграл по $[-R,R]$ равен $QM_{f_{\varepsilon,R}\circ\alpha}Q^{-1}
+=f_{\varepsilon,R}(A)$. При $R\to\infty$ имеем
+$f_{\varepsilon,R}(x)\to f_\varepsilon(x)$ для каждого $x$. Кроме того,
+\[
+ |f_{\varepsilon,R}(x)|
+ \le\frac{\norm f_\infty}{\pi}\int_\RR\frac{\dd t}{1+t^2}
+ =\norm f_\infty.
+\]
+Следовательно, по пункту~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
+$f_{\varepsilon,R}(A)\to f_\varepsilon(A)$ сильно.
 
-Для сходимости по норме применяем пункт~(b)
-теоремы~\ref{thm:bounded-borel-calculus-self-adjoint} к $f-f_\varepsilon$
+Теперь фиксируем $x$ и устремляем $\varepsilon$ к нулю
+(\at{sU6r6aSv8oc}{1990}{33:10}).
+В интеграле по $t$ хвост при $|t|>N$ ограничен величиной
+\[
+ \frac{\norm f_\infty}{\pi}\int_{|t|>N}\frac{\dd t}{1+t^2},
+\]
+которая стремится к нулю при $N\to\infty$ независимо от $\varepsilon$.
+На каждом отрезке $[-N,N]$ функция $f(x+\varepsilon t)$ стремится
+к $f(x)$ равномерно по $t$ в силу непрерывности $f$ в точке $x$.
+Поэтому
+\[
+ f_\varepsilon(x)\longrightarrow
+ \frac{f(x)}{\pi}\int_\RR\frac{\dd t}{1+t^2}=f(x).
+\]
+Из той же оценки интеграла $\norm{f_\varepsilon}_\infty\le\norm f_\infty$.
+Снова применяем пункт~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
+и получаем $f_\varepsilon(A)\to f(A)$ сильно.
+
+\emph{(b) Предел по операторной норме} (\at{sU6r6aSv8oc}{2197}{36:37}).
+По пункту~(b) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
 \[
  \norm{f(A)-f_\varepsilon(A)}
- \le \sup_{x\in\RR}\left|
+ \le \sup_{x\in\RR}|f(x)-f_\varepsilon(x)|
+ =\sup_{x\in\RR}\left|
  \frac1\pi\int_\RR\frac{f(x)-f(x+\varepsilon t)}{1+t^2}\dd t\right|.
 \]
-Сначала выбираем $N$ так, чтобы хвост при $|t|>N$ был сколь угодно мал
-равномерно по $x$ и $\varepsilon$. Для этого достаточно ограничить
-числитель величиной $2\norm f_\infty$. Затем при $|t|\le N$ уменьшаем
-$\varepsilon$, чтобы по равномерной непрерывности $f$ разность
-$|f(x)-f(x+\varepsilon t)|$ была сколь угодно мала для всех $x$.
+Пусть $\gamma>0$. Сначала выбираем $N$ так, чтобы вклад хвоста был
+меньше $\gamma/2$ для всех $x$ и $\varepsilon$. Для этого достаточно
+\[
+ \frac{2\norm f_\infty}{\pi}\int_{|t|>N}\frac{\dd t}{1+t^2}<\frac\gamma2.
+\]
+Затем по равномерной непрерывности $f$ выбираем $\varepsilon$ настолько
+малым, чтобы при $|t|\le N$ для всех $x$ выполнялось
+$|f(x)-f(x+\varepsilon t)|<\gamma/2$. Так как
+$\pi^{-1}\int_{-N}^N(1+t^2)^{-1}\dd t\le1$, вклад отрезка также меньше
+$\gamma/2$. Получаем $\norm{f(A)-f_\varepsilon(A)}\le\gamma$.
 \end{proof}
 Для вычисления по этой формуле достаточно резольвенты
 (\at{sU6r6aSv8oc}{2623}{43:43}).
