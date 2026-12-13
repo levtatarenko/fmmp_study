@@ -4091,8 +4091,7 @@ $0<\varepsilon<\varepsilon_0$ он принимает целые значени�
 Вложенные образы одинаковой конечной размерности совпадают.
 
 Характеристические функции $(\lambda-1/j,\lambda+1/j)$ поточечно сходятся
-к $\chi_{\{\lambda\}}$ и ограничены единицей. По теореме о функциональном
-исчислении
+к $\chi_{\{\lambda\}}$ и ограничены единицей. По пункту~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
 \[
  \Pi_{(\lambda-1/j,\lambda+1/j)}\xrightarrow{\mathrm{s}}\Pi_{\{\lambda\}}.
 \]
@@ -4105,15 +4104,20 @@ $\Pi_{(\lambda-\varepsilon_0,\lambda+\varepsilon_0)}$, поэтому имеет
 \end{proof}
 
 \topic{Норма резольвенты}{\at{sU6r6aSv8oc}{900}{15:00}}
-\begin{proposition}
+\begin{proposition}\label{prop:resolvent-norm-self-adjoint}
 Если $A$ самосопряжён и $z\in\rho(A)$, то
 \[
  \norm{(A-zI)^{-1}}=\frac1{d(z,\sigma(A))}.
 \]
 \end{proposition}
 \begin{proof}
-На $\sigma(A)$ функция $f(\lambda)=(\lambda-z)^{-1}$ ограничена и
-непрерывна. По функциональному исчислению $f(A)=(A-zI)^{-1}$ и
+В спектральной модели (теорема~\ref{thm:self-adjoint-spectral-model})
+\[
+ (A-zI)^{-1}=QM_{1/(\alpha-z)}Q^{-1}=f(A),
+ \qquad f(\lambda)=(\lambda-z)^{-1}\quad(\lambda\in\sigma(A)).
+\]
+Функция $f$ ограничена и непрерывна на $\sigma(A)$. По пункту~(b)
+теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
 \[
  \norm{f(A)}
  =\max_{\lambda\in\sigma(A)}|f(\lambda)|
@@ -4133,7 +4137,8 @@ $w=(A-zI)u\ne0$ и
  \ge \frac{\norm{(A-zI)^{-1}w}}{\norm w}
  =\frac{1}{\norm w}\ge\frac{1}{\varepsilon}.
 \]
-По формуле для нормы резольвенты $d(z,\sigma(A))\le\varepsilon$.
+По утверждению~\ref{prop:resolvent-norm-self-adjoint}
+$d(z,\sigma(A))\le\varepsilon$.
 \end{proof}
 Так почти собственный вектор даёт точку спектра в пределах $\varepsilon$
 от $z$ (\at{sU6r6aSv8oc}{1209}{20:09}).
@@ -4161,21 +4166,24 @@ $\lambda=x+\varepsilon t$ имеем
      \frac{f(\lambda)}{(x-\lambda)^2+\varepsilon^2}\dd\lambda
   =\frac1\pi\int_\RR\frac{f(x+\varepsilon t)}{1+t^2}\dd t.
 \end{align*}
-Интегралы по конечным отрезкам в операторной формуле соответствуют
-скалярным интегралам по тем же отрезкам через функциональное исчисление.
-При расширении отрезков скалярные интегралы сходятся поточечно и
-ограничены по модулю величиной $\norm f_\infty$, поскольку
-$\pi^{-1}\int_\RR(1+t^2)^{-1}\dd t=1$. Поэтому операторный интеграл
-сходится в сильном смысле к $f_\varepsilon(A)$.
+В спектральной модели (теорема~\ref{thm:self-adjoint-spectral-model})
+интегрирование резольвент по конечному отрезку сводится к интегрированию
+их множителей по тому же отрезку. При расширении отрезков скалярные
+интегралы сходятся поточечно и ограничены по модулю величиной
+$\norm f_\infty$, поскольку $\pi^{-1}\int_\RR(1+t^2)^{-1}\dd t=1$.
+По пункту~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
+операторный интеграл сходится сильно к $f_\varepsilon(A)$.
 
 При фиксированном $x$ подынтегральная функция в последней формуле
 сходится к $f(x)/(1+t^2)$. Хвост оценивается интегралом от
 $\norm f_\infty/(1+t^2)$ независимо от $\varepsilon$. Отсюда
 $f_\varepsilon(x)\to f(x)$ и $\norm{f_\varepsilon}_\infty\le\norm f_\infty$.
-По теореме~\ref{thm:bounded-borel-calculus-self-adjoint} $f_\varepsilon(A)\to f(A)$
+По пункту~(c) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
+$f_\varepsilon(A)\to f(A)$
 в сильном операторном смысле.
 
-Для сходимости по норме используем оценку
+Для сходимости по норме применяем пункт~(b)
+теоремы~\ref{thm:bounded-borel-calculus-self-adjoint} к $f-f_\varepsilon$
 \[
  \norm{f(A)-f_\varepsilon(A)}
  \le \sup_{x\in\RR}\left|
@@ -4192,8 +4200,8 @@ $|f(x)-f(x+\varepsilon t)|$ была сколь угодно мала для в�
 
 \topic{Унитарные однопараметрические группы}{\at{sU6r6aSv8oc}{2700}{45:00}}
 Пусть $A$ самосопряжён в сепарабельном гильбертовом пространстве $\Hh$.
-Для $f_t(x)=e^{\ii tx}$ функциональное исчисление даёт
-$U(t)=f_t(A)=e^{\ii tA}$.
+Для $f_t(x)=e^{\ii tx}$ положим $U(t)=f_t(A)=e^{\ii tA}$, где $f_t(A)$
+определяется по спектральной модели из теоремы~\ref{thm:self-adjoint-spectral-model}.
 \begin{theorem}\label{thm:unitary-group-from-generator}
 Семейство $U(t)=e^{\ii tA}$ обладает следующими свойствами.
 \begin{enumerate}
@@ -4208,14 +4216,15 @@ $U(t)=f_t(A)=e^{\ii tA}$.
 \end{theorem}
 \begin{proof}
 \begin{enumerate}
-\item По свойствам сопряжения и произведения функций от $A$
+\item По пункту~(a) теоремы~\ref{thm:bounded-borel-calculus-self-adjoint}
 \[
  U(t)^*U(t)=e^{-\ii tA}e^{\ii tA}=I,\qquad
  U(t)U(s)=e^{\ii(t+s)A}=U(t+s).
 \]
 Также $U(t)U(t)^*=I$.
 \item Функции $e^{\ii tx}$ поточечно сходятся к $1$ при $t\to0$
-и имеют модуль $1$. Применяем теорему о функциональном исчислении.
+и имеют модуль $1$. По пункту~(c)
+теоремы~\ref{thm:bounded-borel-calculus-self-adjoint} $U(t)\xrightarrow{\mathrm{s}} I$.
 \item Положим $g_t(x)=(e^{\ii tx}-1)/t-\ii x$. В спектральной модели
 $A=QM_\alpha Q^{-1}$, поэтому для $u=Q^{-1}v\in D(M_\alpha)$ получаем
 \[
