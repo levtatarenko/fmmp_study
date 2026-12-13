@@ -6380,71 +6380,158 @@ $(Q^{-1}AQg)(x)=(\sqrt[3]{x})^3g((\sqrt[3]{x})^3)=xg(x)$.
 
 \topic{Отражение}{\at{tMQpL3-ZPsc}{2809}{46:49}}
 \begin{exercise}
-Построить спектральную модель для $(Af)(t)=f(-t)$ в $L^2([-1,1],\dd t)$.
+Построить спектральную модель оператора
+\[
+ (Af)(x)=f(-x),\qquad H=L^2[-1,1].
+\]
 \end{exercise}
-Оператор $A$ самосопряжён и унитарен, причём $A^2=I$. По самосопряжённости и унитарности $\sigma(A)\subset\RR\cap S^1=\{-1,1\}$. Чётные функции дают собственное значение $1$, нечётные~--- $-1$. Поэтому $\sigma(A)=\{-1,1\}$.
+Так как $A^2=I$, собственными значениями $A$ могут быть только $1$ и $-1$.
+Оператор $A$ самосопряжён и унитарен, поэтому
+\[
+ \sigma(A)\subset\RR\cap S^1=\{-1,1\}.
+\]
+На чётных функциях $Af=f$, на нечётных $Af=-f$. Следовательно,
+$\sigma(A)=\{-1,1\}$, спектр чисто точечный.
 
 \at{tMQpL3-ZPsc}{2950}{49:10}.
-Если $U$ унитарен, $Ue=ze$ и $\norm e=1$, то циклическое подпространство, порождённое $e$, есть $\CC e$, поскольку $U^j e=z^j e$ для всех $j\in\ZZ$. Мера на окружности есть $\delta_z$, поскольку
+Рассмотрим сначала произвольный унитарный оператор $U\colon H\to H$.
+Пусть $e$~--- его собственный вектор,
 \[
- (f(U)e,e)=f(z)=\int_{S^1}f(w)\,\dd\delta_z(w).
+ Ue=\lambda e,\qquad \norm e=1,\qquad \lambda\in S^1.
 \]
-Берём ортонормированный базис $(e_{z,k})_{k=1}^{m_z}$ в $\Hh_z=\ker(U-zI)$, где $m_z=\dim\Hh_z$. При чисто точечном спектре получаем
+В каком подпространстве $e$ цикличен? Так как $U^ke=\lambda^ke$ при $k\in\ZZ$, имеем
 \[
- \Hh_z=\bigoplus_{k=1}^{m_z}\CC e_{z,k},\qquad
- \Hh=\bigoplus_{z}\bigoplus_{k=1}^{m_z}\CC e_{z,k},
+ \overline{\operatorname{span}\{U^ke:k\in\ZZ\}}
+ =\overline{\operatorname{span}\{\lambda^ke:k\in\ZZ\}}
+ =\CC e.
 \]
-где внешняя сумма берётся по собственным значениям $U$. Каждому одномерному циклическому слагаемому соответствует одна окружность (\at{tMQpL3-ZPsc}{3100}{51:40}).
+Таким образом, $e$ цикличен на прямой $\CC e$.
+Найдём соответствующую меру $\nu_e$ на окружности. Для $f\in C(S^1)$
+\[
+ \beta_e(f)=(f(U)e,e)=f(\lambda)(e,e)=f(\lambda).
+\]
+Значит, $\nu_e=\delta_\lambda$, так как
+\[
+ \int_{S^1} f\,\dd\delta_\lambda=f(\lambda).
+\]
+
+\at{tMQpL3-ZPsc}{3100}{51:40}.
+Пусть $H_\lambda=\ker(U-\lambda I)$, $\dim H_\lambda=n_\lambda$.
+Выбрав в $H_\lambda$ ортонормированный базис $(e_k)_{k=1}^{n_\lambda}$, получаем
+\[
+ H_\lambda=\bigoplus_{k=1}^{n_\lambda}\CC e_k.
+\]
+Если спектр $U$ чисто точечный, то
+\[
+ H=\bigoplus_\lambda\bigoplus_{k=1}^{n_\lambda}\CC e_{\lambda,k},
+\]
+где $\lambda$ пробегает собственные значения $U$, а $e_{\lambda,k}$~---
+$k$-й вектор выбранного базиса в $H_\lambda$.
 
 \at{tMQpL3-ZPsc}{3255}{54:15}.
-Для отражения имеем $(A+\ii I)(A-\ii I)=A^2+I=2I$, откуда $(A+\ii I)^{-1}=(A-\ii I)/2$. Поэтому преобразование Кэли равно
+Вернёмся к отражению в $H=L^2[-1,1]$. Найдём его преобразование Кэли.
+Из равенства
 \[
- U=(A-\ii I)(A+\ii I)^{-1}
-   =\frac{A^2-2\ii A-I}{2}=-\ii A.
+ (A+\ii I)(A-\ii I)=A^2+I=2I
 \]
-Положим $\Hh_+=\{f:f(-t)=f(t)\}$ и $\Hh_-=\{f:f(-t)=-f(t)\}$, где равенства выполняются почти всюду. Разложение функции на чётную и нечётную части даёт ортогональную сумму $\Hh=\Hh_+\oplus\Hh_-$. Так как $(Uf)(t)=-\ii f(-t)$, имеем
+получаем $(A+\ii I)^{-1}=(A-\ii I)/2$. Поэтому
 \[
- \Hh_+=\ker(U+\ii I),\qquad \Hh_-=\ker(U-\ii I).
+ U=\gamma(A)=(A-\ii I)(A+\ii I)^{-1}
+ =\frac{(A-\ii I)^2}{2}
+ =\frac{A^2-2\ii A-I}{2}=-\ii A.
 \]
-Следовательно, $\sigma(U)=\{-\ii,\ii\}$. Оба подпространства бесконечномерны и сепарабельны. Выбираем в них ортонормированные базисы $(\varphi_k)_{k\ge0}$ и $(\widetilde\varphi_k)_{k\ge0}$ соответственно. В модели $U$ получаем
+Итак, $U$ действует в $L^2[-1,1]$ по формуле
 \[
- Y=\Bigl(\bigsqcup_{k\ge0}S^1_{k,+}\Bigr)\sqcup
-   \Bigl(\bigsqcup_{k\ge0}S^1_{k,-}\Bigr),\qquad
- \nu_k^+=\delta_{-\ii},\qquad \nu_k^-=\delta_{\ii}.
+ (Uf)(x)=-\ii f(-x).
 \]
-Обратное преобразование Кэли переводит $-\ii$ в $1$, а $\ii$ в $-1$. Значит, для $A$ получаем
+\at{tMQpL3-ZPsc}{3385}{56:25}. Положим
 \[
- X=\Bigl(\bigsqcup_{k\ge0}\RR_k^+\Bigr)\sqcup
-   \Bigl(\bigsqcup_{k\ge0}\RR_k^-\Bigr),\qquad
- \mu_k^+=\delta_1,\qquad \mu_k^-=\delta_{-1}.
+ H_-=\{f\in H:f(-x)=-f(x)\},\qquad
+ H_+=\{f\in H:f(-x)=f(x)\}.
 \]
-Знаки у $\RR_k^\pm$ указывают, к какому собственному подпространству относится копия прямой.
+Разложение функции на нечётную и чётную части даёт ортогональную
+сумму $H=H_-\oplus H_+$.
+
+Для $f\in H_+$ имеем
+\[
+ (Uf)(x)=-\ii f(-x)=-\ii f(x),
+\]
+а для $f\in H_-$
+\[
+ (Uf)(x)=-\ii f(-x)=\ii f(x).
+\]
+Следовательно,
+\[
+ H_+=\ker(U+\ii I),\qquad H_-=\ker(U-\ii I),\qquad
+ \sigma(U)=\{-\ii,\ii\}.
+\]
+
+\at{tMQpL3-ZPsc}{3601}{1:00:01}.
+Так как $\dim H_-=\dim H_+=\infty$ и оба пространства сепарабельны,
+выберем в $H_\pm$ ортонормированные базисы $(e_n^\pm)_{n=0}^\infty$.
+Получаем
+\[
+ H_+=\bigoplus_{n=0}^\infty\CC e_n^+,\qquad
+ H_-=\bigoplus_{n=0}^\infty\CC e_n^-.
+\]
+Каждый вектор $e_n^\pm$ цикличен в $\CC e_n^\pm$.
+Каждому такому слагаемому соответствует одна окружность
+(\at{tMQpL3-ZPsc}{3861}{1:04:21}). Поэтому
+\[
+ Y=\Bigl(\bigsqcup_{n=0}^\infty S^1_{n,+}\Bigr)\sqcup
+   \Bigl(\bigsqcup_{n=0}^\infty S^1_{n,-}\Bigr).
+\]
+На $S^1_{n,+}$ мера равна $\delta_{-\ii}$, на $S^1_{n,-}$~--- $\delta_{\ii}$.
+Переходя от окружностей к прямым, получаем
+\[
+ X=\Bigl(\bigsqcup_{n=0}^\infty\RR^1_{n,+}\Bigr)\sqcup
+   \Bigl(\bigsqcup_{n=0}^\infty\RR^1_{n,-}\Bigr).
+\]
+Каждая $\RR^1_{n,\pm}$~--- вся прямая. Знак в индексе указывает
+на подпространство $H_+$ или $H_-$.
+Перенесём меры с помощью обратного преобразования Кэли $\widetilde\eta$.
+Так как $\widetilde\eta(-\ii)=1$ и $\widetilde\eta(\ii)=-1$, имеем
+\[
+ \mu_{n,+}=\widetilde\eta^*\delta_{-\ii}=\delta_1,\qquad
+ \mu_{n,-}=\widetilde\eta^*\delta_{\ii}=\delta_{-1}.
+\]
 
 \at{tMQpL3-ZPsc}{3900}{1:05:00}.
-На каждой прямой пространство $L^2$ с точечной мерой одномерно. Отображение $Q\colon L^2(X,\dd\mu)\to\Hh$ берёт значения компонент в точках $1$ и $-1$ и использует их как коэффициенты при собственных векторах $A$.
+Построим унитарное отображение $Q\colon L^2(X,\dd\mu)\to H$.
+Положим
+$\varphi_k=e_k^+$ и $\widetilde\varphi_k=e_k^-$. Тогда
+\[
+ A\varphi_k=\varphi_k,\qquad A\widetilde\varphi_k=-\widetilde\varphi_k.
+\]
+Пусть $f_k$~--- функция на $\RR^1_{k,+}$, а $g_k$~--- на $\RR^1_{k,-}$.
+В первом случае берём значение функции в точке $1$, во втором~--- в точке $-1$.
+Умножаем каждое значение на соответствующую собственную функцию $A$.
 \begin{center}
-\begin{minipage}{0.96\linewidth}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth]
- \node (pos) at (-1.6,0)
-   {$\displaystyle\bigoplus_{k\ge0}L^2(\RR_k^+,\dd\delta_1)$};
- \node (neg) at (2.5,0)
-   {$\displaystyle\bigoplus_{k\ge0}L^2(\RR_k^-,\dd\delta_{-1})$};
- \node at (.45,0) {$\oplus$};
- \node (even) at (-1.6,-1.7)
-   {$\displaystyle\sum_{k\ge0}F_k(1)\varphi_k$};
- \node (odd) at (2.5,-1.7)
-   {$\displaystyle\sum_{k\ge0}G_k(-1)\widetilde\varphi_k$};
- \node at (.45,-1.7) {$+$};
- \node[left=3pt] at (even.west) {$Q\bigl((F_k),(G_k)\bigr)=$};
- \draw[->] (pos.south)--node[left] {$ (F_k)$} (even.north);
- \draw[->] (neg.south)--node[right] {$ (G_k)$} (odd.north);
+ \node (pos) at (-2.5,0) {$\displaystyle\bigoplus_{k=0}^\infty L^2(\RR^1_{k,+},\dd\delta_1)$};
+ \node (neg) at (2.5,0) {$\displaystyle\bigoplus_{k=0}^\infty L^2(\RR^1_{k,-},\dd\delta_{-1})$};
+ \node at (0,0) {$\oplus$};
+ \node (even) at (-2.5,-1.7) {$f_0(1)\varphi_0+f_1(1)\varphi_1+\ldots$};
+ \node (odd) at (2.5,-1.7) {$g_0(-1)\widetilde\varphi_0+g_1(-1)\widetilde\varphi_1+\ldots$};
+ \node at (0,-1.7) {$+$};
+ \draw[->] (pos.south)--node[left] {$(f_k)$} (even.north);
+ \draw[->] (neg.south)--node[right] {$(g_k)$} (odd.north);
 \end{tikzpicture}
 \captionof{figure}{Действие $Q$ на двух слагаемых
 $L^2(X,\dd\mu)$ (\at{tMQpL3-ZPsc}{4113}{1:08:33}).}
 \end{minipage}
 \end{center}
-Оба ряда сходятся в $\Hh$. По ортонормированности базисов $Q$ сохраняет норму и отображает на всё $\Hh$. Умножение на координату в модели даёт множитель $1$ в первом ряде и $-1$ во втором, поэтому $AQ=QM_\alpha$. Поскольку отражение само унитарно, модель на окружностях можно также построить непосредственно, используя те же собственные подпространства.
+Таким образом,
+\[
+ Q\bigl((f_k),(g_k)\bigr)
+ =\sum_{k=0}^\infty f_k(1)\varphi_k+
+  \sum_{k=0}^\infty g_k(-1)\widetilde\varphi_k.
+\]
+Поскольку сам $A$ унитарен, можно было сразу применить к нему
+спектральную теорему для унитарных операторов и получить модель
+на окружностях (\at{tMQpL3-ZPsc}{4070}{1:07:50}).
 
 Новое домашнее задание будет прислано отдельно (\at{tMQpL3-ZPsc}{4153}{1:09:13}).
 
