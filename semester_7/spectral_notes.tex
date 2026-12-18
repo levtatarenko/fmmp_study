@@ -561,38 +561,42 @@ $\mu_A(x)=A$ \at{8kQuUxC-VVg}{270}{4:30}.
 применении линейности и непрерывности.
 
 \begin{lemma}[Склейка и раздвигание индексов]
-Пусть в упорядоченной подстановке два соседних по порядку
-действия генератора равны $A$. Тогда их можно слить в одну
-подстановку $A$, ограничив символ на диагональ
-соответствующих двух переменных. Обратная операция
-раздвигает индекс на два соседних.
+Для двух одинаковых генераторов
+(\at{8kQuUxC-VVg}{907}{15:07})
+\[
+ f(\overset{1}{A},\overset{2}{A})
+ =f(\overset{2}{A},\overset{1}{A})
+ =f(\overset{1}{A},\overset{1}{A})=(i^*f)(A),
+ \qquad (i^*f)(x)=f(x,x).
+\]
 \end{lemma}
 \begin{proof}
-Для $f(x,y)=h(x)g(y)$ получается $g(A)h(A)$.
-Так как $\mu_A$~--- гомоморфизм, это равно
-$(gh)(A)$. Скалярный символ $(i^*f)(x)=f(x,x)$
-как раз равен $g(x)h(x)$. Если есть другие переменные,
-их множители стоят по обе стороны склеиваемой пары.
-При $\overset{1}{A},\overset{2}{B},\overset{3}{A}$ между двумя копиями $A$ стоит $B$,
-и довод о соседних множителях применить нельзя.
+Достаточно доказать для $f(x,y)=h(x)g(y)$, где $h,g\in\mathcal F_1$
+(\at{8kQuUxC-VVg}{996}{16:36}).
+\begin{align*}
+ f(\overset{1}{A},\overset{2}{A})
+ &=g(A)h(A)=\mu_A(g)\mu_A(h)\\
+ &=\mu_A(gh)=(gh)(A)=(i^*f)(A).
+\end{align*}
 \end{proof}
 
-Если два индекса $k,\ell$ стоят над одним и тем же
-$A$, а все остальные индексы $s_1,\ldots,s_m$ лежат
-вне отрезка с концами $k,\ell$, можно поставить над
-обеими копиями $A$ любой общий индекс $\alpha$ из
-этого отрезка, а затем ограничить символ на диагональ:
+\paragraph{Обобщение (\at{8kQuUxC-VVg}{1153}{19:13}).}
+Пусть $k,\ell\in[a,b]$ и $s_1,\ldots,s_m\notin[a,b]$. Тогда
 \[
- \begin{aligned}
- &f(\overset{k}{A},\overset{\ell}{A},
-       \overset{s_1}{B_1},\ldots,\overset{s_m}{B_m})\\
- &\qquad=(i^*f)(\overset{\alpha}{A},
-       \overset{s_1}{B_1},\ldots,\overset{s_m}{B_m}),
- \qquad (i^*f)(x,y_1,\ldots,y_m)=f(x,x,y_1,\ldots,y_m).
- \end{aligned}
+ f(\overset{k}{A},\overset{\ell}{A},
+       \overset{s_1}{B_1},\ldots,\overset{s_m}{B_m})
+ =f(\overset{\alpha}{A},\overset{\alpha}{A},
+       \overset{s_1}{B_1},\ldots,\overset{s_m}{B_m})
+ \qquad(\alpha\in[a,b]).
 \]
-Это обобщение лектор выписывает в
-\at{8kQuUxC-VVg}{1153}{19:13}.
+Например (\at{8kQuUxC-VVg}{1359}{22:39}),
+\[
+ f(\overset{1}{A},\overset{2}{A},\overset{3}{B})
+ =f(\overset{2}{A},\overset{1}{A},\overset{3}{B})
+ =f(\overset{1}{A},\overset{1}{A},\overset{2}{B})
+ \ne f(\overset{1}{A},\overset{3}{A},\overset{2}{B})
+ \qquad\text{в общем случае}.
+\]
 
 \begin{lemma}[Выделение множителя, или автономные скобки]
 Пусть
