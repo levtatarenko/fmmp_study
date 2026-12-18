@@ -517,12 +517,15 @@ $g_j(B)[A,B]h_j(B)$. Суммирование и переход к предел�
 \sessionsection{Лекция 2. Операции некоммутативного анализа}
 \record{11 сентября}{8kQuUxC-VVg}
 
-\topic{Индексы и автономные скобки}{\at{8kQuUxC-VVg}{195}{3:15}}
-В начале лекции обсуждается зависимость квантования от
-порядка. Для символа $xp$ можно последовательно применить
-дифференцирование и умножение, либо выполнить те же действия
-в обратном порядке. В этом примере квантование Вейля
-соответствует полусумме двух операторов.
+\topic{Индексы и автономные скобки}{\at{8kQuUxC-VVg}{95}{1:35}}
+Одному символу можно сопоставить разные операторы
+\[
+ f(\overset{1}{A},\overset{2}{B}),\qquad
+ f(\overset{2}{A},\overset{1}{B}).
+\]
+Например, можно сначала продифференцировать, а затем умножить
+или выполнить эти действия в обратном порядке. При квантовании
+по Вейлю в этом примере берут полусумму двух операторов.
 
 \begin{definition}[Генератор и фейнмановский набор]
 Пусть $\mathcal F_1$~--- алгебра скалярных функций одной
@@ -533,32 +536,41 @@ $g_j(B)[A,B]h_j(B)$. Суммирование и переход к предел�
 непрерывный гомоморфизм алгебр
 $\mu_A:\mathcal F_1\to\mathcal A$ такой, что
 $\mu_A(x)=A$ \at{8kQuUxC-VVg}{270}{4:30}.
-Гомоморфизм понимается в смысле функционального исчисления
-лекции~1, в частности $\mu_A(1)=\id$. Его значение
-на $f\in\mathcal F_1$ обозначают через $f(A)$.
+Поскольку $x\in\mathcal F_1$, имеем $\CC[x]\subset\mathcal F_1$.
+Пишем $f(A)=\mu_A(f)$.
 
 Набор генераторов $A_1,\ldots,A_n$ с проставленными
 индексами Фейнмана называется \emph{фейнмановским набором}
 \at{8kQuUxC-VVg}{387}{6:27}. Для каждого $A_j$ его
 исчисление $\mu_{A_j}$ позволяет вычислить $f_j(A_j)$
 для функции $f_j$ одной переменной.
-От пространства функций от $n$ аргументов $\mathcal F_n$ требуют плотности
-алгебраической тензорной степени $\mathcal F_1^{\otimes n}$.
-Для $f(x_1,\ldots,x_n)=\prod_{j=1}^n f_j(x_j)$ и
-индексов $1,\ldots,n$ по порядку берут
-\[
- \mu_{A_1,\ldots,A_n}(f)=f_n(A_n)\cdots f_1(A_1).
-\]
-Сначала исчисление продолжают линейно на тензорную
-степень, затем непрерывно на $\mathcal F_n$ при условии,
-что такое продолжение существует.
 \end{definition}
-Пример на доске~--- $\mathcal F_n=\mathcal O(\CC^n)$
-с равномерной сходимостью на компактах, $\mathcal A=\mathcal B(\Hh)$.
-В этой топологии многочлены приближают целую функцию по её
-ряду, а мономы разложимы. Общий приём доказательства
-тождеств состоит в проверке на разложимых символах и
-применении линейности и непрерывности.
+
+Потребуем, чтобы в пространстве функций от $n$ аргументов
+$\mathcal F_n$ была плотна тензорная степень
+$\mathcal F_1^{\otimes n}$, то есть чтобы плотны были конечные суммы
+\[
+ \sum_\alpha f_1^\alpha(x_1)\cdots f_n^\alpha(x_n),
+ \qquad f_j^\alpha\in\mathcal F_1.
+\]
+Для разложимой функции $f(x_1,\ldots,x_n)=f_1(x_1)\cdots f_n(x_n)$
+положим (\at{8kQuUxC-VVg}{634}{10:34})
+\[
+ \mu_{\overset{1}{A_1},\ldots,\overset{n}{A_n}}(f)
+ :=f_n(A_n)\cdots f_1(A_1).
+\]
+Далее продолжаем по линейности на $\mathcal F_1^{\otimes n}$
+и предполагаем, что полученное отображение продолжается
+по непрерывности на $\mathcal F_n$.
+Операторы действуют в порядке возрастания индексов.
+Если у $A_1$ наибольший индекс, то $f_1(A_1)$ действует последним.
+Индексы могут быть любыми вещественными числами, существен
+только их относительный порядок (\at{8kQuUxC-VVg}{870}{14:30}).
+
+Например, можно взять $\mathcal F_n=\mathcal O(\CC^n)$
+с равномерной сходимостью на компактах и $\mathcal A=\mathcal B(\Hh)$.
+В силу плотности $\mathcal F_1^{\otimes n}$ для доказательства
+тождеств достаточно проверить их на разложимых функциях.
 
 \begin{lemma}[Склейка и раздвигание индексов]
 Для двух одинаковых генераторов
@@ -578,6 +590,8 @@ $\mu_A(x)=A$ \at{8kQuUxC-VVg}{270}{4:30}.
  &=g(A)h(A)=\mu_A(g)\mu_A(h)\\
  &=\mu_A(gh)=(gh)(A)=(i^*f)(A).
 \end{align*}
+Здесь $h(A)$ действует первым, $g(A)$~--- вторым
+(\at{8kQuUxC-VVg}{1208}{20:08}).
 \end{proof}
 
 \paragraph{Обобщение (\at{8kQuUxC-VVg}{1153}{19:13}).}
@@ -598,26 +612,39 @@ $\mu_A(x)=A$ \at{8kQuUxC-VVg}{270}{4:30}.
  \qquad\text{в общем случае}.
 \]
 
-\begin{lemma}[Выделение множителя, или автономные скобки]
+\begin{lemma}[Выделение линейного множителя]
+\at{8kQuUxC-VVg}{1421}{23:41}.
 Пусть
-$F(x_1,\ldots,x_n)=G(x_1,\ldots,x_k)H(x_{k+1},\ldots,x_n)$.
-Пусть индексы генераторов первой группы все лежат в
-интервале $(a,b)$, а индексы второй группы находятся вне
-его. Тогда в подстановке к $zH(x_{k+1},\ldots,x_n)$
-вместо $z$ можно подставить оператор
-$G(\overset{j_1}{A_1},\ldots,\overset{j_k}{A_k})$
-с любым индексом из $(a,b)$.
+\[
+ f(x_1,\ldots,x_n)=g(x_1,\ldots,x_k)h(x_{k+1},\ldots,x_n),
+\]
+причём $j_1,\ldots,j_k\in(a,b)$ и $j_{k+1},\ldots,j_n\notin(a,b)$.
+Тогда при любом $s\in(a,b)$
+\[
+ f(\overset{j_1}{A_1},\ldots,\overset{j_n}{A_n})
+ =\overset{s}{\boxed{g(\overset{j_1}{A_1},\ldots,\overset{j_k}{A_k})}}\,
+ h(\overset{j_{k+1}}{A_{k+1}},\ldots,\overset{j_n}{A_n}).
+\]
+В автономной скобке стоит самостоятельный оператор.
 \end{lemma}
 \begin{proof}
-Для разложимых $G$ и $H$ все множители первой группы
-стоят в произведении единым блоком. Его внутренний
-порядок задают $j_1,\ldots,j_k$. Индекс каждого множителя
-$H$ лежит по одну сторону от $(a,b)$, поэтому замена
-блока одним оператором сохраняет порядок. К общим
-символам переходим по непрерывности.
+Достаточно рассмотреть разложимые функции
+\begin{align*}
+ g(x_1,\ldots,x_k)&=g_1(x_1)\cdots g_k(x_k),\\
+ h(x_{k+1},\ldots,x_n)&=h_{k+1}(x_{k+1})\cdots h_n(x_n).
+\end{align*}
+Слева стоит произведение операторов
+\[
+ g_1(A_1),\ldots,g_k(A_k),\quad h_{k+1}(A_{k+1}),\ldots,h_n(A_n),
+\]
+расставленных так, чтобы они действовали в порядке возрастания индексов.
+По условию все $g_1(A_1),\ldots,g_k(A_k)$ стоят рядом.
+Поэтому их можно заключить в одну скобку и поставить над ней
+любой индекс $s\in(a,b)$.
 \end{proof}
 
 \begin{example}[Автономная скобка]
+\at{8kQuUxC-VVg}{1829}{30:29}.
 В выражении
 \[
  \bigl(\overset{2}{A}-\overset{3}{A}\bigr)
@@ -627,22 +654,25 @@ $H$ лежит по одну сторону от $(a,b)$, поэтому зам�
 \]
 индексы $2,3$ образуют один блок между $1$ и $4$.
 Если индексы двух групп чередуются, выделить такую
-скобку уже нельзя \at{8kQuUxC-VVg}{1829}{30:29}.
+скобку уже нельзя и выражение, вообще говоря, отлично от нуля
+(\at{8kQuUxC-VVg}{1890}{31:30}).
 \end{example}
 
 \topic{Левое и правое регулярные представления}{\at{8kQuUxC-VVg}{1966}{32:46}}
 \begin{definition}[Регулярные представления]
-В унитальной алгебре $\mathcal A$ положим
-$L_A X=AX$ и $R_A X=XA$ для $X\in\mathcal A$.
-Тогда $L_A L_B=L_{AB}$, $R_AR_B=R_{BA}$, а
-$L_AR_B=R_BL_A$, поскольку обе композиции
-вычисляются как $X\mapsto AXB$.
+Для $A\in\mathcal A$ левое и правое регулярные представления
+$L_A,R_A\in\mathcal L(\mathcal A)$ задаются равенствами
+\[
+ L_A(B)=AB,\qquad R_A(B)=BA,\qquad B\in\mathcal A.
+\]
+Отображение $A\mapsto L_A$~--- гомоморфизм, а $A\mapsto R_A$~---
+антигомоморфизм, поскольку $L_AL_B=L_{AB}$ и $R_AR_B=R_{BA}$.
 \end{definition}
 
+\Needspace{10\baselineskip}
 \begin{theorem}[Критерий генератора через регулярные представления]
 \at{8kQuUxC-VVg}{2124}{35:24}.
-При условии на разностную производную эквивалентны
-следующие утверждения:
+При условии $\ddiff{f}\in\mathcal F_2$ для всех $f\in\mathcal F_1$ эквивалентны следующие утверждения:
 \begin{enumerate}
  \item $A$~--- генератор в $\mathcal A$.
  \item $L_A$~--- генератор в $\mathcal L(\mathcal A)$.
@@ -650,18 +680,10 @@ $L_AR_B=R_BL_A$, поскольку обе композиции
 \end{enumerate}
 При этом $f(L_A)=L_{f(A)}$ и $f(R_A)=R_{f(A)}$.
 \end{theorem}
-\begin{proof}[Доказательство прямых импликаций]
+\begin{proof}[Доказательство $(1)\Rightarrow(2)$]
 Если $A$~--- генератор, положим $\mu_{L_A}=L\circ\mu_A$.
-Это композиция двух непрерывных гомоморфизмов, и
-$\mu_{L_A}(x)=L_{\mu_A(x)}=L_A$. Так получаем
-$(1)\Rightarrow(2)$. Для $(1)\Rightarrow(3)$ берём
-$\mu_{R_A}=R\circ\mu_A$. Коммутативность $\mathcal F_1$
-даёт $f(A)g(A)=g(A)f(A)$, поэтому
-\[
- R_{f(A)}R_{g(A)}=R_{g(A)f(A)}=R_{(fg)(A)}.
-\]
-Следовательно, $\mu_{R_A}$ также непрерывный
-гомоморфизм со значением $R_A$ на $x$.
+Это композиция двух непрерывных гомоморфизмов, причём
+$\mu_{L_A}(x)=L_{\mu_A(x)}=L_A$. Тем самым $(1)\Rightarrow(2)$.
 \end{proof}
 
 \begin{auxlemma}[Коммутирование левых и правых регулярных представлений]
@@ -677,31 +699,39 @@ $\mu_{R_A}=R\circ\mu_A$. Коммутативность $\mathcal F_1$
 \begin{proof}
 Для пункта (а) при любом $X\in\mathcal A$ имеем
 $L_A R_B X=AXB=R_B L_A X$.
-Для пункта (б) подставляем
-$\overset{1}{L_A},\overset{3}{L_A},\overset{2}{R_B}$
-в $F(x,y,z)=(f(y)-f(x))z$:
+Для пункта (б) запишем разность с помощью индексов:
+\begin{align*}
+ f(L_A)R_B-R_B f(L_A)
+ &=\bigl(f(\overset{3}{L_A})-f(\overset{1}{L_A})\bigr)\overset{2}{R_B}\\
+ &=F(\overset{1}{L_A},\overset{3}{L_A},\overset{2}{R_B}),
+\end{align*}
+где $F(x,y,z)=(f(y)-f(x))z=z(y-x)\ddiff{f}(y,x)$.
+Здесь и далее предполагается, что $\ddiff{f}\in\mathcal F_2$
+для любого $f\in\mathcal F_1$ (\at{8kQuUxC-VVg}{2510}{41:50}).
+Поэтому
 \[
  \begin{aligned}
  f(L_A)R_B-R_B f(L_A)
- &=F(\overset{1}{L_A},\overset{3}{L_A},\overset{2}{R_B})\\
  &=\overset{2}{R_B}\bigl(\overset{3}{L_A}-\overset{1}{L_A}\bigr)
     \ddiff{f}(\overset{3}{L_A},\overset{1}{L_A})\\
- &=\boxed{\overset{2}{R_B}
-       \bigl(\overset{3}{L_A}-\overset{1}{L_A}\bigr)}
+ &=\overset{1}{\boxed{\overset{2}{R_B}
+       \bigl(\overset{3}{L_A}-\overset{1}{L_A}\bigr)}}
     \ddiff{f}(\overset{4}{L_A},\overset{0}{L_A}).
  \end{aligned}
 \]
-Раздвигание индексов разностной производной до $0$ и $4$
-выделяет автономную скобку с порядком действий $1,2,3$.
-Она равна $L_A R_B-R_B L_A=0$ по пункту (а).
+У первого аргумента разностной производной заменили индекс $3$ на $4$,
+у второго~--- $1$ на $0$. Теперь множители с индексами $1,2,3$
+можно взять в автономную скобку и поставить над ней любой индекс
+от $1$ до $3$, например $1$.
+Скобка равна $[L_A,R_B]=0$ по пункту (а).
 \end{proof}
 
-\begin{proof}[Доказательство обратных импликаций]
-Докажем $(2)\Rightarrow(1)$. Пусть дано исчисление
-$\mu_{L_A}$. По пункту (б) леммы $f(L_A)$ коммутирует
+\begin{proof}[Продолжение доказательства теоремы]
+Докажем $(2)\Rightarrow(1)$ (\at{8kQuUxC-VVg}{2719}{45:19}). Пусть дано исчисление
+$\mu_{L_A}:\mathcal F_1\to\mathcal L(\mathcal A)$. Построим $\mu_A:\mathcal F_1\to\mathcal A$. Покажем сначала, что $f(L_A)$ само является левым регулярным представлением. По пункту (б) леммы $f(L_A)$ коммутирует
 с $R_X$ для любого $X\in\mathcal A$. Тогда
 \[
- f(L_A)X=f(L_A)R_X\id
+ f(L_A)X=f(L_A)(\id\cdot X)=f(L_A)R_X\id
          =R_Xf(L_A)\id=\bigl(f(L_A)\id\bigr)X.
 \]
 Поэтому полагаем $\mu_A(f)=f(L_A)\id$ и получаем
@@ -717,124 +747,116 @@ $\mu_A(1)=\id$ и $\mu_A(x)=L_A\id=A$. Проверим мультипликат
    &=(fg)(L_A)\id=\mu_A(fg).
  \end{aligned}
 \]
-Так построено функциональное исчисление для $A$
-\at{8kQuUxC-VVg}{2719}{45:19}.
 
-Для $(3)\Rightarrow(1)$ тот же ход использует
-коммутирование $f(R_A)$ с $L_X$. Поэтому
-$f(R_A)X=f(R_A)L_X\id=X(f(R_A)\id)$. Полагаем
-$\mu_A(f)=f(R_A)\id$. Тогда из
-$f(R_A)=R_{\mu_A(f)}$ получаем
-$\mu_A(fg)=\mu_A(g)\mu_A(f)$. Поменяв $f$ и $g$ и
-учтя $fg=gf$, получаем мультипликативность.
-Линейность, непрерывность и значения на $1$ и $x$
-проверяются применением к $\id$. Единственность
-исчисления даёт указанные формулы для $f(L_A)$ и $f(R_A)$.
+
+Эквивалентность $(1)\Leftrightarrow(3)$ доказывается так же
+(\at{8kQuUxC-VVg}{3127}{52:07}).
 \end{proof}
 
 \begin{theorem}[Функции от нескольких регулярных представлений]
-Для разложимого $F(x,y)=g(x)h(y)$ имеем
-\[
- F(L_A,R_B)X=g(A)Xh(B)
-      =(zF)(\overset3 A,\overset1 B,\overset2 X).
-\]
-В последней записи $z$ отвечает аргументу $X$.
-Для общего двухместного символа обе части понимаются
-по линейности и непрерывности.
+\at{8kQuUxC-VVg}{3150}{52:30}.
+Для $X\in\mathcal A$ имеем
+\begin{align*}
+ f(\overset{1}{L_{A_1}},\ldots,\overset{n}{L_{A_n}})(X)
+ &=f(\overset{1}{A_1},\ldots,\overset{n}{A_n})\overset{0}{X},\\
+ f(\overset{1}{R_{A_1}},\ldots,\overset{n}{R_{A_n}})(X)
+ &=f(\overset{-1}{A_1},\ldots,\overset{-n}{A_n})\overset{0}{X}.
+\end{align*}
 \end{theorem}
 \begin{proof}
-На произведении $g(x)h(y)$ по предыдущей теореме имеем
-\[
- g(L_A)h(R_B)X=L_{g(A)}R_{h(B)}X=g(A)Xh(B).
-\]
-Поскольку $L_A$ и $R_B$ коммутируют, для этих двух
-представлений относительный порядок безразличен.
+Пусть $f(x_1,\ldots,x_n)=f_1(x_1)\cdots f_n(x_n)$. Тогда
+\begin{align*}
+ f(\overset{1}{L_{A_1}},\ldots,\overset{n}{L_{A_n}})(X)
+ &=f_n(L_{A_n})\cdots f_1(L_{A_1})(X)\\
+ &=f_n(A_n)\cdots f_1(A_1)X.
+\end{align*}
+Для правых регулярных представлений получаем $Xf_1(A_1)\cdots f_n(A_n)$.
+Поэтому порядок индексов обращается и $X$ действует последним.
 \end{proof}
-Для нескольких левых представлений берём разложимый
-символ $f=\bigotimes_{j=1}^n f_j$. Тогда
+
+В случае $L_A$ и $R_B$ индексы можно опустить, поскольку эти
+операторы коммутируют (\at{8kQuUxC-VVg}{3510}{58:30}). Для
+$f(x,y)=g(x)h(y)$
 \[
- f(\overset1{L_{A_1}},\ldots,\overset n{L_{A_n}})
-   =L_{\,f_n(A_n)\cdots f_1(A_1)} .
+ f(L_A,R_B)(X)=g(L_A)h(R_B)(X)=g(A)Xh(B).
 \]
-Для правых представлений та же цепочка даёт
-$R_{\,f_1(A_1)\cdots f_n(A_n)}$, потому что
-$R_CR_D=R_{DC}$. Иными словами, индексы аргументов
-под правым представлением разворачиваются.
-Для смешанного набора с индексами $j_1,\ldots,j_n$ у
-левых представлений и $\alpha_1,\ldots,\alpha_m$ у
-правых запись с доски имеет вид
+Первым действует $h(B)$, вторым~--- $X$, третьим~--- $g(A)$. Значит,
 \[
- \begin{aligned}
- &F(\overset{j_1}{L_{A_1}},\ldots,\overset{j_n}{L_{A_n}},
-    \overset{\alpha_1}{R_{B_1}},\ldots,
-    \overset{\alpha_m}{R_{B_m}})(X)\\
- &\quad=(zF)\bigl(
-    \overset{j_1+c}{A_1},\ldots,\overset{j_n+c}{A_n},
-    \overset{-\alpha_1-d}{B_1},\ldots,
-    \overset{-\alpha_m-d}{B_m},\overset{0}{X}\bigr).
- \end{aligned}
+ f(L_A,R_B)(X)=f(\overset{3}{A},\overset{1}{B})\overset{2}{X}.
 \]
-Здесь $z$~--- последний аргумент, а $c,d$ выбирают так,
-чтобы новые индексы группы $A$ были положительными, а
-группы $B$~--- отрицательными. На разложимом символе
-левая группа умножает $X$ слева в своём порядке, правая
-умножает справа в обратном порядке. Группы можно
-переставлять между собой благодаря $L_AR_B=R_BL_A$
-\at{8kQuUxC-VVg}{3770}{1:02:50}.
+Для нескольких левых и правых регулярных представлений
+(\at{8kQuUxC-VVg}{3770}{1:02:50})
+\begin{align*}
+ &f(\overset{j_1}{L_{A_1}},\ldots,\overset{j_n}{L_{A_n}},
+    \overset{\alpha_1}{R_{B_1}},\ldots,\overset{\alpha_m}{R_{B_m}})(X)\\
+ &\quad=f(\overset{j_1+\gamma}{A_1},\ldots,\overset{j_n+\gamma}{A_n},
+    \overset{-\alpha_1-\delta}{B_1},\ldots,
+    \overset{-\alpha_m-\delta}{B_m})\overset{0}{X},
+\end{align*}
+где $\gamma$ и $\delta$ выбирают так, чтобы все $j_i+\gamma$ были
+положительны, а все $-\alpha_i-\delta$ отрицательны.
+Индексы у нескольких левых представлений существенны,
+поскольку эти представления, вообще говоря, не коммутируют.
 
 \topic{Гомоморфизмы и переплетение}{\at{8kQuUxC-VVg}{3960}{1:06:00}}
 \begin{theorem}[Сохранение функционального исчисления]
 \label{thm:calculus-homomorphism}
-Для генераторов с одноместным исчислением, удовлетворяющим
-условию на разностные производные, справедливы следующие свойства.
+Для любого $f\in\mathcal F_1$ справедливы следующие утверждения.
 \begin{enumerate}
-\item Если $\kappa$~--- непрерывный унитальный гомоморфизм
-операторных алгебр, то $\kappa(A)$~--- генератор с
-$f(\kappa(A))=\kappa(f(A))$.
-\item Если $AB=BA$, то $f(A)B=Bf(A)$.
-\item Если $AB=BC$ для генераторов $A,C$ одной алгебры,
-то $f(A)B=Bf(C)$.
-\item Если $A$ и $C$ действуют в пространствах $V$ и $W$
-соответственно, а $S:W\to V$ удовлетворяет $AS=SC$, то
-$f(A)S=Sf(C)$ в совместном блочном исчислении.
-\item Если $Av=\lambda v$, то $f(A)v=f(\lambda)v$.
+\item Пусть $\varphi:\mathcal A\to\mathcal B$~--- непрерывный
+гомоморфизм алгебр операторов. Если $A$~--- генератор,
+то $\varphi(A)$~--- генератор и $f(\varphi(A))=\varphi(f(A))$.
+\item Если $A$~--- генератор и $AB=BA$, то $f(A)B=Bf(A)$.
+\item Если $A,C$~--- генераторы и $AB=BC$, то $f(A)B=Bf(C)$.
+\item Пусть $\mathcal A$ и $\mathcal B$~--- алгебры операторов
+в линейных пространствах $V$ и $W$ соответственно.
+Если $\kappa:W\to V$ сплетает генераторы $A\in\mathcal A$ и
+$C\in\mathcal B$, то есть $A\kappa=\kappa C$, то
+$f(A)\kappa=\kappa f(C)$.
+\item Если $A$~--- генератор и $\xi$~--- его собственный вектор,
+$A\xi=\lambda\xi$, то $f(A)\xi=f(\lambda)\xi$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Для первого свойства берём композицию
-$\mu_{\kappa(A)}=\kappa\circ\mu_A$. Она непрерывна,
-сохраняет произведение и единицу и переводит $x$ в
-$\kappa(A)$. По единственности
-$f(\kappa(A))=\mu_{\kappa(A)}(f)=\kappa(f(A))$.
-Во втором пункте $[A,B]=0$, поэтому в коммутаторной
-формуле из лекции~1 каждое слагаемое содержит нулевую
-автономную скобку. Для третьего пункта лектор ссылается
-на тот же приём \at{8kQuUxC-VVg}{4371}{1:12:51}.
-Берём
-$F(x,y,z)=z(f(x)-f(y))$ с индексами $x=\overset{3}{A}$,
-$y=\overset{1}{C}$, $z=\overset{2}{B}$. Вынося
-$(x-y)z$ и раздвигая внешние индексы разностной
-производной, получаем скобку $AB-BC$ и равенство
+\leavevmode\par
+1. Положим $\mu_{\varphi(A)}(f):=\varphi(\mu_A(f))$.
+Это композиция двух непрерывных гомоморфизмов.
+
+2. Утверждение уже доказано при проверке равенства
+$f(L_A)R_B=R_B f(L_A)$.
+
+3. Доказательство такое же (\at{8kQuUxC-VVg}{4371}{1:12:51}).
+
+4. В пространстве $E=V\oplus W$ операторы записываются матрицами
 \[
- f(A)B-Bf(C)=\sum_j g_j(A)(AB-BC)h_j(C)=0.
+ \begin{pmatrix}K&L\\M&N\end{pmatrix},
+ \qquad
+ \begin{array}{ll}
+ K:V\to V,& L:W\to V,\\
+ M:V\to W,& N:W\to W.
+ \end{array}
 \]
-Для четвёртого пункта перемножаем блочные матрицы
-в $V\oplus W$:
+Коммутативность левой диаграммы на рис.~\ref{fig:lec2-intertwine}
+равносильна равенству
 \[
  \begin{pmatrix}A&0\\0&C\end{pmatrix}
- \begin{pmatrix}0&S\\0&0\end{pmatrix}
- =\begin{pmatrix}0&AS\\0&0\end{pmatrix}
- =\begin{pmatrix}0&SC\\0&0\end{pmatrix}
- =\begin{pmatrix}0&S\\0&0\end{pmatrix}
+ \begin{pmatrix}0&\kappa\\0&0\end{pmatrix}
+ =\begin{pmatrix}0&\kappa\\0&0\end{pmatrix}
  \begin{pmatrix}A&0\\0&C\end{pmatrix}.
 \]
-По второму пункту можно заменить диагональную матрицу
-на $\operatorname{diag}(f(A),f(C))$ и получить равенство
-$f(A)S=Sf(C)$ в верхнем правом блоке.
-Для последнего свойства выбираем $W=\CC$, $C=\lambda\id$
-и $S(c)=cv$. Тогда $AS(c)=cAv=c\lambda v=SC(c)$,
-поэтому по предыдущему пункту
-$f(A)v=f(A)S(1)=Sf(C)(1)=S(f(\lambda))=f(\lambda)v$.
+По пункту~2
+\[
+ \begin{pmatrix}f(A)&0\\0&f(C)\end{pmatrix}
+ \begin{pmatrix}0&\kappa\\0&0\end{pmatrix}
+ =\begin{pmatrix}0&\kappa\\0&0\end{pmatrix}
+ \begin{pmatrix}f(A)&0\\0&f(C)\end{pmatrix},
+\]
+что равносильно $f(A)\kappa=\kappa f(C)$.
+
+5. В пункте~4 берём $W=\CC$, $C=\lambda\id$ и
+$\kappa(\alpha)=\alpha\xi$. Условие $A\xi=\lambda\xi$ означает
+коммутативность правой диаграммы. Тогда $\kappa$ сплетает $f(A)$
+и оператор умножения на $f(\lambda)$, откуда $f(A)\xi=f(\lambda)\xi$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -846,8 +868,8 @@ $f(A)v=f(A)S(1)=Sf(C)(1)=S(f(\lambda))=f(\lambda)v$.
  \node (wr) at (3,0) {$W$};
  \draw[->] (vl)-- node[above] {$A$} (vr);
  \draw[->] (wl)-- node[below] {$C$} (wr);
- \draw[->] (wl)-- node[left] {$S$} (vl);
- \draw[->] (wr)-- node[right] {$S$} (vr);
+ \draw[->] (wl)-- node[left] {$\kappa$} (vl);
+ \draw[->] (wr)-- node[right] {$\kappa$} (vr);
  \begin{scope}[xshift=5.1cm]
   \node (evl) at (0,1.25) {$V$};
   \node (evr) at (3,1.25) {$V$};
@@ -855,34 +877,39 @@ $f(A)v=f(A)S(1)=Sf(C)(1)=S(f(\lambda))=f(\lambda)v$.
   \node (cr) at (3,0) {$\CC$};
   \draw[->] (evl)-- node[above] {$A$} (evr);
   \draw[->] (cl)-- node[below] {$\lambda\id$} (cr);
-  \draw[->] (cl)-- node[left] {$S$} (evl);
-  \draw[->] (cr)-- node[right] {$S$} (evr);
+  \draw[->] (cl)-- node[left] {$\kappa$} (evl);
+  \draw[->] (cr)-- node[right] {$\kappa$} (evr);
  \end{scope}
 \end{tikzpicture}
 \caption{Переплетение $A$ и $C$ (слева) и применение к
-собственному вектору, где $S(c)=cv$ (справа).
+собственному вектору, где $\kappa(\alpha)=\alpha\xi$ (справа).
 По доске в \at{8kQuUxC-VVg}{4490}{1:14:50}
-и \at{8kQuUxC-VVg}{4774}{1:19:34}.}
+и \at{8kQuUxC-VVg}{4774}{1:19:34}.}\label{fig:lec2-intertwine}
 \end{figure}
 
 \topic{Дифференцирование}{\at{8kQuUxC-VVg}{4800}{1:20:00}}
 \begin{definition}[Дифференцирование]
 Линейное отображение $\mathcal D:\mathcal A\to\mathcal A$
 называется дифференцированием, если
-$\mathcal D(XY)=(\mathcal DX)Y+X(\mathcal DY)$.
-Внутреннее дифференцирование имеет вид
-$\mathcal DX=[B,X]$. Правило Лейбница в этом случае
-получается вставкой и вычитанием $XBY$:
 \[
- [B,XY]=BXY-XBY+XBY-XYB=[B,X]Y+X[B,Y].
+ \mathcal D(uv)=\mathcal D(u)v+u\mathcal D(v).
 \]
 \end{definition}
+
+Докажем формулу дифференцирования сложной функции
+(\at{8kQuUxC-VVg}{4890}{1:21:30})
+\begin{equation*}
+ \mathcal D f(A)=\overset{2}{\mathcal D(A)}\,
+ \ddiff{f}(\overset{1}{A},\overset{3}{A}). \tag{$*$}
+\end{equation*}
+Для внутреннего дифференцирования $\mathcal D_A(B)=[A,B]$
+эта формула доказана в лекции~1.
 
 \begin{lemma}[Дифференцирование в левом регулярном представлении]
 \label{lem:derivation-left-regular}
 \at{8kQuUxC-VVg}{4997}{1:23:17}.
-При переходе к левому регулярному представлению
-дифференцирование $\mathcal D$ действует коммутатором:
+Левое регулярное представление переводит любое дифференцирование
+$\mathcal D$ во внутреннее, то есть
 $L_{\mathcal D A}=[\mathcal D,L_A]$ (рис.~\ref{fig:derivation-left-regular}).
 \end{lemma}
 
@@ -913,55 +940,34 @@ $L_{\mathcal D A}=[\mathcal D,L_A]$ (рис.~\ref{fig:derivation-left-regular}).
 \]
 \end{proof}
 
+\Needspace{8\baselineskip}
 \begin{theorem}[Формула дифференцирования сложной функции]
-При выполнении условий исчисления для $\ddiff{f}$
-и $\mathcal D\in\mathcal L(\mathcal A)$
-\[
- \mathcal D f(A)=\overset{2}{\mathcal D(A)}\,
-        \ddiff{f}(\overset{1}{A},\overset{3}{A}).
-\]
-В терминах левых и правых умножений та же формула имеет вид
-\[
- \mathcal D f(A)=\ddiff{f}(L_A,R_A)(\mathcal DA).
-\]
-В тензорной записи это равенство имеет вид
-\[
- \mathcal D f(A)=\sum_j g_j(A)(\mathcal DA)h_j(A),
- \qquad \ddiff{f}=\sum_jg_j\otimes h_j.
-\]
+Для дифференцирования $\mathcal D\in\mathcal L(\mathcal A)$
+и генератора $A$ справедлива формула~$(*)$.
 \end{theorem}
 \begin{proof}
-Для внутреннего дифференцирования это коммутаторная
-формула из лекции~1. В общем случае применяем её к
-$[\mathcal D,f(L_A)]$, после чего используем предыдущую
-лемму и равенство $f(L_A)=L_{f(A)}$:
+Применим формулу $(*)$ к внутреннему дифференцированию
+$[\mathcal D,\,\cdot\,]$ в $\mathcal L(\mathcal A)$
+(\at{8kQuUxC-VVg}{5220}{1:27:00}):
+\[
+ [\mathcal D,f(L_A)]
+ =\overset{2}{[\mathcal D,L_A]}\,
+      \ddiff{f}(\overset{1}{L_A},\overset{3}{L_A}).
+\]
+Так как $f(L_A)=L_{f(A)}$, по лемме~\ref{lem:derivation-left-regular}
+левая часть равна $L_{\mathcal D(f(A))}$, а $[\mathcal D,L_A]=L_{\mathcal D(A)}$.
+Следовательно,
 \[
  \begin{aligned}
- L_{\mathcal D f(A)}
- &=[\mathcal D,L_{f(A)}]=[\mathcal D,f(L_A)]\\
- &=\overset{2}{[\mathcal D,L_A]}\,
-      \ddiff{f}(\overset{1}{L_A},\overset{3}{L_A})\\
+ L_{\mathcal D(f(A))}
  &=\overset{2}{L_{\mathcal D A}}\,
       \ddiff{f}(\overset{1}{L_A},\overset{3}{L_A})\\
  &=L_{\vphantom{\mathcal D A}\smash[t]{\overset{2}{\mathcal D(A)}\,
       \ddiff{f}(\overset{1}{A},\overset{3}{A})}}.
  \end{aligned}
 \]
-Таким образом, \[
- \mathcal D f(A)=\overset{2}{\mathcal D(A)}\,
-        \ddiff{f}(\overset{1}{A},\overset{3}{A}).
-\]
-Теперь докажем тензорную форму:
-\[
- \begin{aligned}
- \mathcal D f(A)
- &=\overset{2}{\mathcal D(A)}\,
-        \ddiff{f}(\overset{1}{A},\overset{3}{A})\\
- &=\sum_j h_j(A)\,\mathcal D(A)\,g_j(A)\\
- &=\sum_j g_j(A)\,\mathcal D(A)\,h_j(A),
- \qquad \ddiff{f}=\sum_j g_j\otimes h_j .
- \end{aligned}
-\]
+Применим обе части равенства к единице и получим~$(*)$
+(\at{8kQuUxC-VVg}{5380}{1:29:40}).
 \end{proof}
 
 \sessionsection{Лекция 3. Формула Ньютона и построение квазимод}
