@@ -2428,9 +2428,18 @@ $T$ чисто дискретен.
 Если $\lambda_j\to0$, то $|\mu_j|\to\infty$.
 \end{proof}
 \begin{reminder}[\hypertarget{rellich-kondrachov}{Теорема Реллиха--Кондрашова}]
-На окружности $S^1$ вложение $H^s(S^1)\hookrightarrow H^t(S^1)$
-компактно при $s>t\ge0$. На ограниченном интервале $(a,b)$
-вложение $H^1(a,b)\hookrightarrow C[a,b]$ компактно.
+Пусть $\Omega\subset\RR^N$~--- ограниченная область класса $C^1$.
+Компактны следующие вложения
+\begin{align*}
+ W^{1,p}(\Omega)&\hookrightarrow L^q(\Omega),
+ & 1\le p<N,\quad 1\le q<p^*,\quad \frac1{p^*}=\frac1p-\frac1N,\\
+ W^{1,p}(\Omega)&\hookrightarrow L^q(\Omega),
+ & p=N,\quad p\le q<\infty,\\
+ W^{1,p}(\Omega)&\hookrightarrow C(\overline{\Omega}),
+ & p>N.
+\end{align*}
+В частности, $W^{1,p}(\Omega)\hookrightarrow L^p(\Omega)$ компактно.
+См. \href{https://math.jhu.edu/~sire/brezis.pdf\#page=291}{теорему 9.16 у Брезиса}.
 \end{reminder}
 
 \begin{example}[Вторая производная на окружности]
@@ -2447,8 +2456,12 @@ $(a_n)_{n\in\ZZ}\in\ell^2(\ZZ)$.
             (n^2a_n)_{n\in\ZZ}\in\ell^2(\ZZ)\right\}.
 \]
 Резольвента действует непрерывно из $L^2(S^1)$ в $H^2(S^1)$.
-По \hyperlink{rellich-kondrachov}{теореме Реллиха--Кондрашова}
-$H^2(S^1)$ компактно вкладывается в $H^0(S^1)=L^2(S^1)$.
+Вложение $H^2(S^1)\hookrightarrow H^0(S^1)=L^2(S^1)$ компактно.
+Действительно, при ограничении на $(0,2\pi)$ функции из $H^2(S^1)$
+непрерывно вкладываются в $H^1(0,2\pi)$, а вложение
+$H^1(0,2\pi)\hookrightarrow L^2(0,2\pi)$ компактно по
+\hyperlink{rellich-kondrachov}{теореме Реллиха--Кондрашова}.
+При этом $L^2(0,2\pi)$ отождествляется с $L^2(S^1)$.
 Композиция этих отображений компактна, поэтому $T$
 имеет чисто дискретный спектр.
 
