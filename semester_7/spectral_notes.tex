@@ -31,6 +31,8 @@
 \newcommand{\RR}{\mathbb R}
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\Hh}{\mathcal H}
+\newcommand{\hilbertsum}{\mathbin{\widehat{\oplus}}}
+\newcommand{\bighilbertsum}{\mathop{\widehat{\bigoplus}}\displaylimits}
 \newcommand{\Dom}{\mathcal D}
 \newcommand{\id}{I}
 \newcommand{\dd}{\,\mathrm d}
@@ -90,7 +92,7 @@ $\bigoplus_k^{\mathrm{alg}}E_k$ состоит из семейств $x=(x_k)$,
 Гильбертова прямая сумма состоит из семейств с суммируемыми
 квадратами норм:
 \[
- \bigoplus_k E_k
+ \bighilbertsum_k E_k
  =\left\{(x_k):x_k\in E_k,\ \sum_k\norm{x_k}_{E_k}^2<\infty\right\},
  \qquad (x,y)=\sum_k(x_k,y_k)_{E_k}.
 \]
@@ -101,16 +103,16 @@ $\bigoplus_k^{\mathrm{alg}}E_k$ состоит из семейств $x=(x_k)$,
 
 \begin{auxlemma}[Пополнение алгебраической прямой суммы]
 Для конечного или счётного семейства гильбертовых пространств
-$(\Hh_k)$ гильбертова прямая сумма $\bigoplus_k\Hh_k$ является
+$(\Hh_k)$ гильбертова прямая сумма $\bighilbertsum_k\Hh_k$ является
 пополнением $\bigoplus_k^{\mathrm{alg}}\Hh_k$ по норме
 $\norm{x}^2=\sum_k\norm{x_k}_{\Hh_k}^2$.
 \end{auxlemma}
 \begin{proof}
-Пусть $x=(x_k)\in\bigoplus_k\Hh_k$. Его усечения принадлежат
+Пусть $x=(x_k)\in\bighilbertsum_k\Hh_k$. Его усечения принадлежат
 алгебраической сумме. Квадрат нормы разности $x$ и его
 $N$-го усечения равен $\sum_{k>N}\norm{x_k}_{\Hh_k}^2$ и стремится к нулю.
 
-Пусть $(x^{(n)})$ фундаментальна в $\bigoplus_k\Hh_k$.
+Пусть $(x^{(n)})$ фундаментальна в $\bighilbertsum_k\Hh_k$.
 Каждая последовательность координат $(x_k^{(n)})_n$
 фундаментальна в $\Hh_k$ и сходится к некоторому $x_k$.
 Для $\varepsilon>0$ выберем $n_0$ так, что
@@ -1752,7 +1754,7 @@ $T_1$, а $T_1$~--- сужением $T_2$. В примере выше $T_1\subs
 
 \begin{definition}[График оператора]
 $G(T)=\{(x,Tx):x\in\Dom(T)\}$~--- график $T$. Это линеал в
-$\Hh\oplus\Hh$. Линейный изоморфизм графика на $\Dom(T)$
+$\Hh\hilbertsum\Hh$. Линейный изоморфизм графика на $\Dom(T)$
 задаётся формулой $(x,Tx)\mapsto x$.
 \end{definition}
 
@@ -1772,16 +1774,16 @@ $G(T_1)\subset G(T_2)$.
 Оператор $T$ замкнут тогда и только тогда, когда выполнено
 любое из следующих условий.
 \begin{enumerate}
-\item $G(T)$ замкнут в $\Hh\oplus\Hh$.
+\item $G(T)$ замкнут в $\Hh\hilbertsum\Hh$.
 \item Если $x_n\in\Dom(T)$, $x_n\to x$ и $Tx_n\to y$,
 то $x\in\Dom(T)$ и $Tx=y$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 Отображение $x\mapsto(x,Tx)$ является изометрическим
-вложением $\Dom(T)$ с нормой $\norm{\cdot}_T$ в $\Hh\oplus\Hh$.
+вложением $\Dom(T)$ с нормой $\norm{\cdot}_T$ в $\Hh\hilbertsum\Hh$.
 Поэтому $\Dom(T)$ полно тогда и только тогда, когда $G(T)$ полон.
-В полном пространстве $\Hh\oplus\Hh$ линеал полон тогда и только
+В полном пространстве $\Hh\hilbertsum\Hh$ линеал полон тогда и только
 тогда, когда замкнут. Это доказывает пункт~1. Условие~2 записывает
 замкнутость графика через сходимость пар $(x_n,Tx_n)\to(x,y)$.
 \end{proof}
@@ -1827,8 +1829,8 @@ $G(T)\subset G(T_1)$ и $\overline{G(T)}\subset G(T_1)$.
  (0,y)\notin\overline{G(T)}\quad\text{при }y\ne0. \tag{$*$}
 \end{equation*}
 \begin{lemma}[График как линейное подмножество]
-Линеал $M\subset\Hh\oplus\Hh$ является графиком линейного оператора
-тогда и только тогда, когда $M\cap(\{0\}\oplus\Hh)=\{0\}$.
+Линеал $M\subset\Hh\hilbertsum\Hh$ является графиком линейного оператора
+тогда и только тогда, когда $M\cap(\{0\}\hilbertsum\Hh)=\{0\}$.
 \end{lemma}
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -1847,7 +1849,7 @@ $G(T)\subset G(T_1)$ и $\overline{G(T)}\subset G(T_1)$.
 \end{center}
 \begin{proof}
 Если $M$~--- график, то $(0,y)\in M$ влечёт $y=T0=0$.
-Обратно, пусть $M\cap(\{0\}\oplus\Hh)=\{0\}$. Обозначим
+Обратно, пусть $M\cap(\{0\}\hilbertsum\Hh)=\{0\}$. Обозначим
 через $\pi_1,\pi_2$ проекции на первое и второе слагаемые
 (\at{HFKXR_j7aA4}{4188}{1:09:48}). По условию ограничение $\pi_1$
 на $M$ инъективно. Обращаем $\pi_1\colon M\to\pi_1(M)$ и полагаем
@@ -1896,7 +1898,7 @@ $\ell_y$ зависит от $y$ (\at{HFKXR_j7aA4}{4875}{1:21:15}).
 \label{lem:adjoint-graph}
 Пусть $T$ плотно определён (\at{HFKXR_j7aA4}{4987}{1:23:07}).
 Для поворота $W$ на $90^{\circ}$
-в $\Hh\oplus\Hh$ имеем
+в $\Hh\hilbertsum\Hh$ имеем
 \[
  W\binom{x}{y}=\binom{-y}{x},\qquad
  G(T^*)=(W(G(T)))^\perp=W(G(T)^\perp).
@@ -2127,7 +2129,7 @@ $\operatorname{Im}(T-\lambda\id)$ замкнут.
 \label{cor:regularity-decomposition}
 Для замкнутого плотно определённого $T$ и $\lambda\in\Pi(T)$
 \[
- \Hh=\operatorname{Im}(T-\lambda\id)\oplus\ker(T^*-\bar\lambda\id),
+ \Hh=\operatorname{Im}(T-\lambda\id)\hilbertsum\ker(T^*-\bar\lambda\id),
 \]
 где слагаемые ортогональны.
 \end{corollary}
@@ -2135,7 +2137,7 @@ $\operatorname{Im}(T-\lambda\id)$ замкнут.
 Для любого плотно определённого $A$ условие
 $y\perp\operatorname{Im}A$ означает, что $(Ax,y)=0=(x,0)$ для
 всех $x\in\Dom(A)$. По определению это равносильно $y\in\ker A^*$.
-Значит, $\Hh=\overline{\operatorname{Im}A}\oplus\ker A^*$.
+Значит, $\Hh=\overline{\operatorname{Im}A}\hilbertsum\ker A^*$.
 Подставляем $A=T-\lambda\id$. Тогда $A^*=T^*-\bar\lambda\id$,
 поэтому $\mathcal N_\lambda(T)=\ker(T^*-\bar\lambda\id)$.
 В точке регулярности образ $A$ замкнут по
@@ -2573,9 +2575,9 @@ $T_0$ симметричен. Одно интегрирование по час�
 \begin{example}[Симметрический незамыкаемый оператор]
 \at{pe5XWL9wtg4}{4922}{1:22:02}.
 Пусть $S$~--- всюду определённый незамыкаемый оператор в $\Hh_1$.
-В $\Hh=\Hh_1\oplus\Hh_1$ положим
+В $\Hh=\Hh_1\hilbertsum\Hh_1$ положим
 \[
- \Dom(T)=\Hh_1\oplus\{0\},\qquad
+ \Dom(T)=\Hh_1\hilbertsum\{0\},\qquad
  T\binom{x}{0}=\binom{0}{Sx}.
 \]
 Квадратичная форма $T$ равна нулю, поэтому $T$ симметричен.
@@ -2733,7 +2735,7 @@ $(A^*-\ii\id)(w-u)=0$. Ядро нулевое, откуда $w=u\in\Dom(A)$.
 Все три слагаемых лежат в $\Dom(A^*)$.
 Возьмём $x\in\Dom(A^*)$ и разложим $(A^*-\ii\id)x$ по
 \[
- \Hh=\operatorname{Im}(A-\ii\id)\oplus\ker(A^*+\ii\id).
+ \Hh=\operatorname{Im}(A-\ii\id)\hilbertsum\ker(A^*+\ii\id).
 \]
 Тогда $(A^*-\ii\id)x=(A-\ii\id)y+w$, где $y\in\Dom(A)$
 и $w\in\ker(A^*+\ii\id)$. Так как $Ay=A^*y$ и
@@ -2817,7 +2819,7 @@ $y=0$ и $x=0$. Кроме того,
  \Hh & \xrightarrow{\;\widetilde U\;} & \Hh\\
  \Vert & & \Vert\\
  \ker(A^*+\ii\id) & \xrightarrow{\;U_1\;} & \ker(A^*-\ii\id)\\
- \oplus & & \oplus\\
+ \hilbertsum & & \hilbertsum\\
  \operatorname{Im}(A-\ii\id) & \xrightarrow{\;U\;} & \operatorname{Im}(A+\ii\id).
  \end{array}
 \]
@@ -2859,7 +2861,7 @@ $y=0$ и $x=0$. Кроме того,
 $A=\ii(U+\id)(U-\id)^{-1}$ однозначно определён.
 По лемме~\ref{lem:adjoint-graph} симметричность $A$ равносильна
 включению $G(A)\subset G(A^*)=(W(G(A)))^\perp$.
-Здесь $W$~--- поворот на $90^\circ$ в $\Hh\oplus\Hh$.
+Здесь $W$~--- поворот на $90^\circ$ в $\Hh\hilbertsum\Hh$.
 \[
  W\binom{x}{y}=\binom{-y}{x},\qquad
  W(G(A))=\left\{\binom{-Ax}{x}:x\in\Dom(A)\right\}.
@@ -2935,9 +2937,9 @@ $A-\ii\id=2\ii(U-\id)^{-1}$. Значит,
 Преобразование Кэли $U$ оператора $A$~--- частичная изометрия.
 Имеются следующие ортогональные разложения пространства $\Hh$:
 \[
- \Hh=\operatorname{Im}(A-\ii\id)\oplus\ker(A^*+\ii\id),
+ \Hh=\operatorname{Im}(A-\ii\id)\hilbertsum\ker(A^*+\ii\id),
  \qquad
- \Hh=\operatorname{Im}(A+\ii\id)\oplus\ker(A^*-\ii\id).
+ \Hh=\operatorname{Im}(A+\ii\id)\hilbertsum\ker(A^*-\ii\id).
 \]
 \[
  n_-(A)=\dim\Dom(U)^\perp,\qquad
@@ -2971,8 +2973,8 @@ $n_\pm(\widetilde A)=n_\pm(A)-k$ (\at{Hsak3UepdSQ}{910}{15:10}).
  \node (right) at (4.8,1) {$\operatorname{Im}(A+\ii\id)$};
  \node (lker) at (0,-.35) {$\ker(A^*+\ii\id)$};
  \node (rker) at (4.8,-.35) {$\ker(A^*-\ii\id)$};
- \node at (0,.35) {$\oplus$};
- \node at (4.8,.35) {$\oplus$};
+ \node at (0,.35) {$\hilbertsum$};
+ \node at (4.8,.35) {$\hilbertsum$};
  \draw[->] (left)--node[above] {$U$} (right);
  \draw[->] (lker)--node[above] {$U_1$} (rker);
 \end{tikzpicture}
@@ -3047,7 +3049,7 @@ $U_1\colon\ker(A^*+\ii\id)\longrightarrow\ker(A^*-\ii\id)$
  =\{(\widetilde U-\id)x:x\in\Hh\}.
 \]
 Разлагаем $x=x_0+x_1$ по
-$\Hh=\Dom(U)\oplus\ker(A^*+\ii\id)$. Тогда
+$\Hh=\Dom(U)\hilbertsum\ker(A^*+\ii\id)$. Тогда
 \[
  (\widetilde U-\id)x=(U-\id)x_0+(U_1-\id)x_1.
 \]
@@ -3095,7 +3097,7 @@ $T^*T$ замкнут, самосопряжён и неотрицателен,
 По лемме~\ref{lem:adjoint-graph}
 $G(T^*)=(WG(T))^\perp$, где $W\binom{x}{y}=\binom{-y}{x}$.
 Так как $G(T)$ замкнут, получаем ортогональную сумму
-$\Hh\oplus\Hh=G(T^*)\oplus WG(T)$.
+$\Hh\hilbertsum\Hh=G(T^*)\hilbertsum WG(T)$.
 Для любых $f,g\in\Hh$ существуют единственные
 $x\in\Dom(T)$ и $y\in\Dom(T^*)$, для которых
 \[
@@ -3240,7 +3242,7 @@ $T^*x_2=\bar\lambda_2x_2$. Тогда
 лежит в образе $T-\lambda\id$. Таким образом, образ замкнут
 (\at{gTOamZ5pJdY}{4090}{1:08:10}). Имеем
 \[
- \Hh=\operatorname{Im}(T-\lambda\id)\oplus\ker(T^*-\bar\lambda\id).
+ \Hh=\operatorname{Im}(T-\lambda\id)\hilbertsum\ker(T^*-\bar\lambda\id).
 \]
 По теореме~\ref{thm:normal-shift-kernel} второе слагаемое
 равно $\ker(T-\lambda\id)=\{0\}$. Значит, образ $T-\lambda\id$
@@ -3865,10 +3867,10 @@ $\Hh_1^\perp$ снова применяем предыдущую теорему.
 $W_2$ на $\Hh_2$. Повторяем построение в ортогональном
 дополнении к уже полученным слагаемым. На каждом шаге
 очередной вектор плотного множества попадает в их сумму,
-поэтому $\Hh=\bigoplus_k\Hh_k$.
+поэтому $\Hh=\bighilbertsum_k\Hh_k$.
 
 Полагаем $W=\bigoplus_k W_k$ на
-$L^2(Y,\dd\nu)=\bigoplus_k L^2(S^1_k,\dd\nu_k)$.
+$L^2(Y,\dd\nu)=\bighilbertsum_k L^2(S^1_k,\dd\nu_k)$.
 Квадрат нормы в прямой сумме равен сумме квадратов норм
 компонент, а каждое $W_k$ сохраняет норму и отображает
 на всё $\Hh_k$. Поэтому $W$ унитарно. Равенство
@@ -4041,7 +4043,7 @@ $K(B)=Q^{-1}K(A)Q$. В обратную сторону применяем обр
 Пусть $A=A^*$ в сепарабельном гильбертовом пространстве $\Hh$. По спектральной теореме~\ref{thm:self-adjoint-spectral-model}
 \[
  X=\bigsqcup_{k=1}^N\RR_k,\qquad
- L^2(X,\dd\mu)=\bigoplus_{k=1}^N L^2(\RR_k,\dd\mu_k),\qquad
+ L^2(X,\dd\mu)=\bighilbertsum_{k=1}^N L^2(\RR_k,\dd\mu_k),\qquad
  A=QM_\alpha Q^{-1},
 \]
 где меры $\mu_k$ конечны, $N$ может быть бесконечным, $Q\colon L^2(X,\dd\mu)\to\Hh$ унитарно, а $\alpha(x)=x$ на каждой прямой. Пусть $\mathcal B_b(\RR)$~--- алгебра ограниченных борелевских комплекснозначных функций на $\RR$. Для $f\in\mathcal B_b(\RR)$ полагаем
@@ -6324,7 +6326,7 @@ $\ee^{\sqrt{\mp\ii}\,t}$ и $\ee^{-\sqrt{\mp\ii}\,t}$ лежат
  \Gamma u=\binom{\Gamma^{(1)}u}{\Gamma^{(2)}u}.
 \]
 Для столбцов $x=\binom{x_1}{x_2}$ и $y=\binom{y_1}{y_2}$
-в $\CC^2\oplus\CC^2$ задаём косоэрмитову форму
+в $\CC^2\hilbertsum\CC^2$ задаём косоэрмитову форму
 \[
  [x,y]=-(x_1,y_2)_{\CC^2}+(x_2,y_1)_{\CC^2}
  =y^*\begin{pmatrix}0&\id\\-\id&0\end{pmatrix}x.
@@ -6339,7 +6341,7 @@ $\ee^{\sqrt{\mp\ii}\,t}$ и $\ee^{-\sqrt{\mp\ii}\,t}$ лежат
 должна зануляться на граничных данных его области.
 
 \begin{definition}
-Для подпространства $L\subset\CC^2\oplus\CC^2$ полагаем
+Для подпространства $L\subset\CC^2\hilbertsum\CC^2$ полагаем
 $L^\perp=\{x:[x,y]=0\text{ для всех }y\in L\}$.
 Подпространство $\Lambda$ называется лагранжевым, если
 $\Lambda^\perp=\Lambda$.
@@ -6350,7 +6352,7 @@ $\Lambda^\perp=\Lambda$.
 \item Доказать, что при $A\subset\widetilde A\subset A^*$
   оператор $\widetilde A$ самосопряжён тогда и только тогда,
   когда $\{\Gamma u:u\in\Dom(\widetilde A)\}$~--- лагранжева
-  плоскость в $\CC^2\oplus\CC^2$.
+  плоскость в $\CC^2\hilbertsum\CC^2$.
 \item Выяснить, как лагранжевы плоскости параметризуются
   унитарными операторами $U\in U(2)$
   (\at{RNiI2uAnRJU}{4568}{1:16:08}). Записать условие в виде
@@ -6382,7 +6384,7 @@ $u\in H^2(0,1)$ записываем столбцами
 \]
 Граничные значения определены по вложению
 $H^2(0,1)\hookrightarrow C^1[0,1]$.
-На $\CC^2\oplus\CC^2$ используем косоэрмитову форму
+На $\CC^2\hilbertsum\CC^2$ используем косоэрмитову форму
 $[x,y]=-(x_1,y_2)+(x_2,y_1)$. Тогда
 \[
  (A^*u,v)-(u,A^*v)
@@ -6443,7 +6445,7 @@ $u\in\Dom(\widetilde A)$, откуда $v-u\in\Dom(A)$.
 
 \topic{Соответствие лагранжевых плоскостей и $U(2)$}{\at{hQx8UC4B5TY}{2365}{39:25}}
 \begin{exercise}
-Параметризовать лагранжевы плоскости в $\CC^2\oplus\CC^2$
+Параметризовать лагранжевы плоскости в $\CC^2\hilbertsum\CC^2$
 унитарными матрицами $U\in U(2)$. Для самосопряжённого
 расширения из задачи~\ref{ex:lagrangian-self-adjoint}
 записать условие на граничные значения $u$ и $u'$ в виде
@@ -6645,7 +6647,7 @@ $f_k\in C_0^\infty(\RR^n)$ с $\norm{f_k-f}_{H^2}<1/k$.
  \le \norm{f_k-f}_{H^2}^2\longrightarrow 0.
 \]
 Значит, точки $(\mathcal F f_k,|p|^2\mathcal F f_k)$ перенесённого графика
-сходятся к $(g,|p|^2g)$ в $L^2\oplus L^2$.
+сходятся к $(g,|p|^2g)$ в $L^2\hilbertsum L^2$.
 
 \item \textit{Самосопряжённость замыкания.}
 Оператор $M_{|p|^2}$ симметричен, поскольку множитель веществен,
@@ -6962,7 +6964,7 @@ $h[f,g]=(Af,g)$ для всех $g\in\Dom[h]$.
 \end{equation}
 В разложении $\CC^2$ на образы $P_D,P_N,P_R$
 (рис.~\ref{fig:boundary-projections}) вектор $\Gamma^{(1)}g$
-пробегает всю сумму $\operatorname{Im}P_N\oplus\operatorname{Im}P_R$.
+пробегает всю сумму $\operatorname{Im}P_N\hilbertsum\operatorname{Im}P_R$.
 Любой такой столбец граничных значений реализуется линейной
 функцией из $\Dom[h]$.
 
@@ -7228,7 +7230,7 @@ $(Q^{-1}AQg)(x)=(\sqrt[3]{x})^3g((\sqrt[3]{x})^3)=xg(x)$.
 \begin{exercise}
 Построить спектральную модель для $(Af)(t)=t^2f(t)$ в $L^2([-1,1],\dd t)$.
 \end{exercise}
-Разлагаем $\Hh=L^2([-1,1],\dd t)=\Hh_-\oplus\Hh_+$, где функции из $\Hh_-$ равны нулю почти всюду на $(0,1)$, а функции из $\Hh_+$~--- на $(-1,0)$. Умножение на $t^2$ сохраняет обе половины. Его преобразование Кэли также их сохраняет, поскольку действует умножением на $(t^2-\ii)/(t^2+\ii)$.
+Разлагаем $\Hh=L^2([-1,1],\dd t)=\Hh_-\hilbertsum\Hh_+$, где функции из $\Hh_-$ равны нулю почти всюду на $(0,1)$, а функции из $\Hh_+$~--- на $(-1,0)$. Умножение на $t^2$ сохраняет обе половины. Его преобразование Кэли также их сохраняет, поскольку действует умножением на $(t^2-\ii)/(t^2+\ii)$.
 
 На каждом слагаемом применяем решение первой задачи. Циклические векторы на половинах~--- их характеристические функции. На отрицательной половине замена имеет вид $x=t^2$, $t=-\sqrt{x}$, на положительной $x=t^2$, $t=\sqrt{x}$. В обоих случаях спектральная переменная $x$ пробегает $[0,1]$. Поэтому
 \[
@@ -7262,7 +7264,7 @@ $(Q^{-1}AQg)(x)=(\sqrt[3]{x})^3g((\sqrt[3]{x})^3)=xg(x)$.
 \end{center}
 
 \at{tMQpL3-ZPsc}{2390}{39:50}.
-В порядке $\Hh_-,\Hh_+$ унитарное отображение $Q\colon L^2(\RR_1,\dd\mu_1)\oplus L^2(\RR_2,\dd\mu_2)\to\Hh$ имеет вид
+В порядке $\Hh_-,\Hh_+$ унитарное отображение $Q\colon L^2(\RR_1,\dd\mu_1)\hilbertsum L^2(\RR_2,\dd\mu_2)\to\Hh$ имеет вид
 \[
  (Q(g_1,g_2))(t)=
  \begin{cases}
@@ -7319,11 +7321,11 @@ $\sigma(A)=\{-1,1\}$, спектр чисто точечный.
 Пусть $H_\lambda=\ker(U-\lambda I)$, $\dim H_\lambda=n_\lambda$.
 Выбрав в $H_\lambda$ ортонормированный базис $(e_k)_{k=1}^{n_\lambda}$, получаем
 \[
- H_\lambda=\bigoplus_{k=1}^{n_\lambda}\CC e_k.
+ H_\lambda=\bighilbertsum_{k=1}^{n_\lambda}\CC e_k.
 \]
 Если спектр $U$ чисто точечный, то
 \[
- H=\bigoplus_\lambda\bigoplus_{k=1}^{n_\lambda}\CC e_{\lambda,k},
+ H=\bighilbertsum_\lambda\bighilbertsum_{k=1}^{n_\lambda}\CC e_{\lambda,k},
 \]
 где $\lambda$ пробегает собственные значения $U$, а $e_{\lambda,k}$~---
 $k$-й вектор выбранного базиса в $H_\lambda$.
@@ -7350,7 +7352,7 @@ $k$-й вектор выбранного базиса в $H_\lambda$.
  H_+=\{f\in H:f(-x)=f(x)\}.
 \]
 Разложение функции на нечётную и чётную части даёт ортогональную
-сумму $H=H_-\oplus H_+$.
+сумму $H=H_-\hilbertsum H_+$.
 
 Для $f\in H_+$ имеем
 \[
@@ -7371,8 +7373,8 @@ $k$-й вектор выбранного базиса в $H_\lambda$.
 выберем в $H_\pm$ ортонормированные базисы $(e_n^\pm)_{n=0}^\infty$.
 Получаем
 \[
- H_+=\bigoplus_{n=0}^\infty\CC e_n^+,\qquad
- H_-=\bigoplus_{n=0}^\infty\CC e_n^-.
+ H_+=\bighilbertsum_{n=0}^\infty\CC e_n^+,\qquad
+ H_-=\bighilbertsum_{n=0}^\infty\CC e_n^-.
 \]
 Каждый вектор $e_n^\pm$ цикличен в $\CC e_n^\pm$.
 Каждому такому слагаемому соответствует одна окружность
@@ -7410,9 +7412,9 @@ $\varphi_k=e_k^+$ и $\widetilde\varphi_k=e_k^-$. Тогда
 \begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth]
- \node (pos) at (-2.5,0) {$\displaystyle\bigoplus_{k=0}^\infty L^2(\RR^1_{k,+},\dd\delta_1)$};
- \node (neg) at (2.5,0) {$\displaystyle\bigoplus_{k=0}^\infty L^2(\RR^1_{k,-},\dd\delta_{-1})$};
- \node at (0,0) {$\oplus$};
+ \node (pos) at (-2.5,0) {$\displaystyle\bighilbertsum_{k=0}^\infty L^2(\RR^1_{k,+},\dd\delta_1)$};
+ \node (neg) at (2.5,0) {$\displaystyle\bighilbertsum_{k=0}^\infty L^2(\RR^1_{k,-},\dd\delta_{-1})$};
+ \node at (0,0) {$\hilbertsum$};
  \node (even) at (-2.5,-1.7) {$f_0(1)\varphi_0+f_1(1)\varphi_1+\ldots$};
  \node (odd) at (2.5,-1.7) {$g_0(-1)\widetilde\varphi_0+g_1(-1)\widetilde\varphi_1+\ldots$};
  \node at (0,-1.7) {$+$};
