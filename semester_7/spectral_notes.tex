@@ -2242,8 +2242,6 @@ $d_\lambda(T)=0$. Компоненты открытого множества $\P
 \sessionsection{Лекция 6. Спектр и компактная резольвента}
 \record{9 октября}{pe5XWL9wtg4}
 
-См. \hyperlink{regular-resolvent}{напоминание о поле регулярности и резольвентном множестве} в приложении.
-
 \topic{Точечный, остаточный и непрерывный спектры}{\at{pe5XWL9wtg4}{270}{4:30}}
 Для замкнутого $T$ резольвентное множество $\rho(T)$
 состоит из тех $\lambda$, для которых $(T-\lambda\id)^{-1}$
@@ -2540,8 +2538,6 @@ $G(T)$, а значит, и $\overline{G(T)}=G(\overline T)$.
 \end{proof}
 \sessionsection{Лекция 7. Самосопряжённость и преобразование Кэли}
 \record{16 октября}{DdQgQF1YTs8}
-
-См. \hyperlink{closed-symmetric}{напоминание о замкнутых симметрических операторах} в приложении.
 
 \topic{Поле регулярности симметрического оператора}{\at{DdQgQF1YTs8}{71}{1:11}}
 \begin{theorem}
@@ -3256,8 +3252,6 @@ $m_A=m_a$. По предыдущему пункту к инфимуму $m_a$ м
 
 \sessionsection{Лекция 10. Положительные операторы и формы}
 \record{13 ноября}{1OVSIVm2iks}
-
-См. \hyperlink{positive-forms}{напоминание о положительно определённых формах} в приложении.
 
 \topic{От оператора к форме}{\at{1OVSIVm2iks}{380}{6:20}}
 \begin{theorem}[Форма положительного оператора]
@@ -6286,7 +6280,32 @@ $\Lambda^\perp=\Lambda$.
 \sessionsection{Семинар 9. Лагранжевы граничные условия}
 \record{6 ноября}{hQx8UC4B5TY}
 
-См. \hyperlink{boundary-data}{напоминание о граничных данных} в приложении (\at{hQx8UC4B5TY}{8}{0:08}).
+\begin{reminder}
+\at{hQx8UC4B5TY}{8}{0:08}.
+В $\Hh=L^2(0,1)$ рассмотрим $A_0u=-u''$ на $C_0^\infty(0,1)$
+и $A=\overline{A_0}=A_0^{**}$. Тогда
+\[
+ A^*u=-u'',\qquad \Dom(A^*)=H^2(0,1),\qquad
+ \Dom(A)=H^2_0(0,1).
+\]
+У функций из $H^2_0(0,1)$ значения и первые производные
+на обоих концах равны нулю. Граничные данные функции
+$u\in H^2(0,1)$ записываем столбцами
+\[
+ \Gamma^{(1)}u=\binom{u(0)}{u(1)},\qquad
+ \Gamma^{(2)}u=\binom{-u'(0)}{u'(1)},\qquad
+ \Gamma u=\binom{\Gamma^{(1)}u}{\Gamma^{(2)}u}.
+\]
+Граничные значения определены по вложению
+$H^2(0,1)\hookrightarrow C^1[0,1]$.
+На $\CC^2\hilbertsum\CC^2$ используем косоэрмитову форму
+$[x,y]=-(x_1,y_2)+(x_2,y_1)$. Тогда
+\[
+ (A^*u,v)-(u,A^*v)
+ =\bigl[u\overline{v'}-u'\overline v\bigr]_0^1
+ =-[\Gamma u,\Gamma v].
+\]
+\end{reminder}
 
 \topic{Самосопряжённое расширение и лагранжева плоскость}{\at{hQx8UC4B5TY}{510}{8:30}}
 \begin{exercise}
@@ -7412,11 +7431,6 @@ $\mu(E)=\sum_{k\in J}\mu_k(E\cap X_k)$.
 на каждой компоненте, поэтому оба отображения определены на классах.
 \end{example}
 
-\begin{reminder}[\hypertarget{regular-resolvent}{Поле регулярности и резольвентное множество}]
-Множество $\rho(T)$ открыто и состоит из компонент связности $\Pi(T)$
-с нулевым дефектным числом, $\sigma(T)=\CC\setminus\rho(T)$ замкнуто.
-\end{reminder}
-
 \begin{reminder}[\hypertarget{rellich-kondrachov}{Теорема Реллиха--Кондрашова}]
 Пусть $\Omega\subset\RR^N$~--- ограниченная область класса $C^1$.
 Компактны следующие вложения
@@ -7430,56 +7444,6 @@ $\mu(E)=\sum_{k\in J}\mu_k(E\cap X_k)$.
 \end{align*}
 В частности, $W^{1,p}(\Omega)\hookrightarrow L^p(\Omega)$ компактно.
 См. \href{https://math.jhu.edu/~sire/brezis.pdf\#page=291}{теорему 9.16 у Брезиса}.
-\end{reminder}
-
-\begin{reminder}[\hypertarget{closed-symmetric}{Замкнутый симметрический оператор}]
-Плотно определённый оператор $A$ симметричен и замкнут
-тогда и только тогда, когда $A=\overline A\subset A^*$.
-\end{reminder}
-
-\begin{reminder}[\hypertarget{positive-forms}{Положительно определённые формы}]
-\at{1OVSIVm2iks}{4}{0:04}.
-Пусть $a$~--- полуторалинейная эрмитова форма с плотной
-областью определения $\Dom[a]\subset\Hh$ и точной нижней
-гранью $m_a>0$. Тогда
-\[
- a[x,x]\ge m_a\norm x^2,\qquad
- \abs x_a=\sqrt{a[x,x]},\qquad \norm x\le m_a^{-1/2}\abs x_a.
-\]
-Форма замкнута, если $\Dom[a]$ полно по норме $\abs{\cdot}_a$.
-Замкнутая форма $a$ и самосопряжённый оператор $A$ отвечают
-друг другу, если $\Dom(A)\subset\Dom[a]$ и
-\[
- a[x,y]=(Ax,y)\qquad(x\in\Dom(A),\ y\in\Dom[a]).
-\]
-В этом случае $\Dom(A)$ плотна в $\Dom[a]$ по норме
-$\abs{\cdot}_a$, а $m_A=m_a$.
-\end{reminder}
-
-\begin{reminder}[\hypertarget{boundary-data}{Граничные данные на отрезке}]
-В $\Hh=L^2(0,1)$ рассмотрим $A_0u=-u''$ на $C_0^\infty(0,1)$
-и $A=\overline{A_0}=A_0^{**}$. Тогда
-\[
- A^*u=-u'',\qquad \Dom(A^*)=H^2(0,1),\qquad
- \Dom(A)=H^2_0(0,1).
-\]
-У функций из $H^2_0(0,1)$ значения и первые производные
-на обоих концах равны нулю. Граничные данные функции
-$u\in H^2(0,1)$ записываем столбцами
-\[
- \Gamma^{(1)}u=\binom{u(0)}{u(1)},\qquad
- \Gamma^{(2)}u=\binom{-u'(0)}{u'(1)},\qquad
- \Gamma u=\binom{\Gamma^{(1)}u}{\Gamma^{(2)}u}.
-\]
-Граничные значения определены по вложению
-$H^2(0,1)\hookrightarrow C^1[0,1]$.
-На $\CC^2\hilbertsum\CC^2$ используем косоэрмитову форму
-$[x,y]=-(x_1,y_2)+(x_2,y_1)$. Тогда
-\[
- (A^*u,v)-(u,A^*v)
- =\bigl[u\overline{v'}-u'\overline v\bigr]_0^1
- =-[\Gamma u,\Gamma v].
-\]
 \end{reminder}
 
 \end{document}
