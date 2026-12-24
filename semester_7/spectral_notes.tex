@@ -3853,9 +3853,9 @@ $f\in L^2(X,\dd\mu)$, для которых $\alpha f\in L^2(X,\dd\mu)$.
 Берём преобразование Кэли.
 \[
  \begin{gathered}
- z=\gamma(x)=\frac{x-\ii}{x+\ii},\qquad
+ z=\gamma(x)=\frac{x+\ii}{x-\ii},\qquad
  \widetilde\eta=\gamma^{-1},\\
- U=K(A)=(A-\ii\id)(A+\ii\id)^{-1}=\id-2\ii(A+\ii\id)^{-1}.
+ U=K(A)=(A+\ii\id)(A-\ii\id)^{-1}=\id+2\ii(A-\ii\id)^{-1}.
  \end{gathered}
 \]
 Отображение $\gamma$ переводит $\RR$ на $S^1\setminus\{1\}$,
@@ -3906,7 +3906,7 @@ $\norm g^2=\nu_k(\{1\})>0$ и $M_zg=g$.
  Uh=UW_kg=W_kM_zg=W_kg=h.
 \]
 Значит, $1\in\sigma_p(U)$, и у $U-\id$ ненулевое ядро.
-Но $U-\id=-2\ii R_{-\ii}(A)$, а резольвента инъективна.
+Но $U-\id=2\ii R_{\ii}(A)$, а резольвента инъективна.
 Следовательно, $\nu_k(\{1\})=0$ и $\Psi_k$ определено.
 
 По формуле замены переменной
@@ -3962,12 +3962,12 @@ $K(B)=Q^{-1}K(A)Q$. Обратный переход от преобразова�
  \qquad G(B)=(Q^{-1}\oplus Q^{-1})G(A).
 \]
 График $K(A)$ состоит из столбцов
-$\binom{(A+\ii\id)x}{(A-\ii\id)x}$ при $x\in\Dom(A)$.
+$\binom{(A-\ii\id)x}{(A+\ii\id)x}$ при $x\in\Dom(A)$.
 Применяем $Q^{-1}$ к обеим координатам и снова подставляем $x=Qy$.
 \[
- \binom{Q^{-1}(A+\ii\id)x}{Q^{-1}(A-\ii\id)x}
- =\binom{Q^{-1}(A+\ii\id)Qy}{Q^{-1}(A-\ii\id)Qy}
- =\binom{(B+\ii\id)y}{(B-\ii\id)y}.
+ \binom{Q^{-1}(A-\ii\id)x}{Q^{-1}(A+\ii\id)x}
+ =\binom{Q^{-1}(A-\ii\id)Qy}{Q^{-1}(A+\ii\id)Qy}
+ =\binom{(B-\ii\id)y}{(B+\ii\id)y}.
 \]
 Получаем $G(K(B))=(Q^{-1}\oplus Q^{-1})G(K(A))$, откуда
 $K(B)=Q^{-1}K(A)Q$. В обратную сторону применяем обратное
@@ -3982,8 +3982,8 @@ $K(B)=Q^{-1}K(A)Q$. В обратную сторону применяем обр
  Q^{-1}K(A)Q=\Psi^{-1}M_\eta\Psi=M_\gamma.
 \]
 \[
- K^{-1}(V)=\ii(\id+V)(\id-V)^{-1},\qquad
- K^{-1}(M_\gamma)=\ii(\id+M_\gamma)(\id-M_\gamma)^{-1}=M_\alpha.
+ K^{-1}(V)=\ii(V+\id)(V-\id)^{-1},\qquad
+ K^{-1}(M_\gamma)=\ii(M_\gamma+\id)(M_\gamma-\id)^{-1}=M_\alpha.
 \]
 По лемме~\ref{lem:cayley-similarity} получаем $A=QM_\alpha Q^{-1}$
 (\at{_1hZ-eGwomQ}{1020}{часть~2, 17:00}).
