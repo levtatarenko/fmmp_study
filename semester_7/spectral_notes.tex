@@ -2868,6 +2868,7 @@ $\Dom(U)=\operatorname{Im}(A-\ii\id)$ и $\operatorname{Im}(U)=\operatorname{Im}
 \]
 Отсюда $(A-\ii\id)^{-1}=(U-\id)/(2\ii)$ и
 $A-\ii\id=2\ii(U-\id)^{-1}$. Значит,
+\hypertarget{inverse-cayley}{}
 \[
  A=\ii\id+2\ii(U-\id)^{-1}=\ii(U+\id)(U-\id)^{-1}.
 \]
@@ -3981,16 +3982,10 @@ $K(B)=Q^{-1}K(A)Q$. В обратную сторону применяем обр
 \[
  Q^{-1}K(A)Q=\Psi^{-1}M_\eta\Psi=M_\gamma.
 \]
-Обратное преобразование Кэли переводит $M_\gamma$ в $M_\alpha$.
-Действительно, на каждой прямой
-\[
- 1-\gamma(x)=\frac{2\ii}{x+\ii},\qquad
- \ii\frac{1+\gamma(x)}{1-\gamma(x)}=x.
-\]
-Поэтому $f\in L^2(X,\dd\mu)$ принадлежит $\operatorname{Im}(I-M_\gamma)$
-ровно тогда, когда $(\alpha+\ii)f\in L^2(X,\dd\mu)$, то есть
-когда $\alpha f\in L^2(X,\dd\mu)$. На этой области определения
-обратное преобразование действует умножением на $\alpha$.
+Применяя \hyperlink{inverse-cayley}{формулу обратного преобразования Кэли}
+к $M_\gamma^{-1}$
+в соответствии с принятым здесь знаком преобразования Кэли,
+получаем $K^{-1}(M_\gamma)=M_\alpha$.
 По лемме~\ref{lem:cayley-similarity} получаем $A=QM_\alpha Q^{-1}$
 (\at{_1hZ-eGwomQ}{1020}{часть~2, 17:00}).
 \end{proof}
