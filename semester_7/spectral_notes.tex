@@ -4094,52 +4094,105 @@ $K(B)=Q^{-1}K(A)Q$. В обратную сторону применяем обр
 Точка $\lambda\in\sigma(A)$ принадлежит дискретному спектру $\sigma_{\rm discr}(A)$, если $\operatorname{rk}\Pi_{(\lambda-\varepsilon,\lambda+\varepsilon)}<\infty$ при некотором $\varepsilon>0$.
 \end{definition}
 
-Обычный критерий Вейля для самосопряжённого оператора утверждает, что $\lambda\in\sigma(A)$ тогда и только тогда, когда существуют единичные векторы $u_n\in\Dom(A)$, для которых $(A-\lambda I)u_n\to0$.
+\at{2vVFhb3IBsw}{4440}{1:14:00}.
+По критерию Вейля для самосопряжённого оператора $A$
+\[
+ \lambda\in\sigma(A)
+ \quad\Longleftrightarrow\quad
+ \exists\, (u_n)\subset\Dom(A)\colon\quad
+ \norm{u_n}=1,\quad (A-\lambda)u_n\to0.
+\]
+Такую последовательность называют последовательностью Вейля. Для точек существенного спектра добавляется условие слабой сходимости $u_n$ к нулю.
 
 \begin{theorem}[Критерий Вейля для существенного спектра]
 \label{thm:weyl-essential-spectrum}
+\at{2vVFhb3IBsw}{4564}{1:16:04}.
 Для самосопряжённого $A$ точка $\lambda\in\RR$ принадлежит $\sigma_{\rm ess}(A)$ тогда и только тогда, когда существует последовательность $u_n\in\Dom(A)$ такая, что
 \[
  \norm{u_n}=1,\qquad u_n\rightharpoonup0,\qquad
- \norm{(A-\lambda I)u_n}\longrightarrow0.
+ (A-\lambda)u_n\longrightarrow0.
 \]
 \end{theorem}
 \begin{proof}
 \leavevmode
 \begin{enumerate}
-\item \textit{Необходимость.} \at{2vVFhb3IBsw}{4575}{1:16:15}.
-Пусть $\lambda\in\sigma_{\rm ess}(A)$. Положим $\Hh_n=\operatorname{Im}\Pi_{(\lambda-1/n,\lambda+1/n)}$. В представлении через $Q$ образ этого проектора состоит из функций, равных нулю почти всюду вне $\{|\alpha-\lambda|<1/n\}$. Поэтому $\Hh_{n+1}\subset\Hh_n$, а все $\Hh_n$ бесконечномерны.
-
-Выбираем единичный $u_1\in\Hh_1$, а затем единичный $u_n\in\Hh_n$, ортогональный $u_1,\dots,u_{n-1}$. Такой выбор возможен в силу бесконечномерности $\Hh_n$. Включения между $\Hh_n$ могут быть нестрогими. Дополнив $(u_n)$ до ортонормированного базиса пространства $\Hh$, видим, что для любого $v\in\Hh$ числа $(v,u_n)$ образуют последовательность из $\ell^2$ и потому стремятся к нулю. Значит, $u_n\rightharpoonup0$.
-
-Для $\psi_n=Q^{-1}u_n$ имеем $\psi_n=0$ почти всюду вне $\{|\alpha-\lambda|<1/n\}$. Поэтому $u_n\in\Dom(A)$. Так как $\lambda I=QM_\lambda Q^{-1}$, с тем же $Q$ имеем $A-\lambda I=QM_{\alpha-\lambda}Q^{-1}$ (\at{2vVFhb3IBsw}{5788}{1:36:28}). Отсюда
+\item \textit{Необходимость.} \at{2vVFhb3IBsw}{4603}{1:16:43}.
+Пусть $\lambda\in\sigma_{\rm ess}(A)$. По определению при каждом $\varepsilon>0$ ранг проектора $\Pi_{(\lambda-\varepsilon,\lambda+\varepsilon)}$ бесконечен. Возьмём $\varepsilon=1/n$ и положим
 \[
- \norm{(A-\lambda I)u_n}^2
- =\int_X|\alpha(x)-\lambda|^2|\psi_n(x)|^2\,\dd\mu(x)
- \le n^{-2}\norm{\psi_n}_2^2=n^{-2}.
+ H_n=\operatorname{Im}\Pi_{(\lambda-1/n,\lambda+1/n)}.
 \]
-\item \textit{Достаточность.} \at{2vVFhb3IBsw}{5880}{1:38:00}.
-Пусть такая последовательность найдена. По обычному критерию Вейля $\lambda\in\sigma(A)$. Если $\lambda\notin\sigma_{\rm ess}(A)$, то найдётся $\varepsilon>0$, для которого $\Pi=\Pi_{(\lambda-\varepsilon,\lambda+\varepsilon)}$ имеет конечный ранг $k$. Возьмём ортонормированный базис $e_1,\dots,e_k$ в $\operatorname{Im}\Pi$. Тогда
+Тогда $H_{n+1}\subset H_n$. Действительно, подставляя в определение $f(A)$ характеристическую функцию интервала, получаем
 \[
- \Pi u_n=\sum_{j=1}^k(u_n,e_j)e_j\longrightarrow0
+ \Pi_{(\lambda-1/n,\lambda+1/n)}
+ =Q M_{\chi_{\{|\alpha-\lambda|<1/n\}}}Q^{-1}.
 \]
-по слабой сходимости $u_n$ и конечности суммы.
+При увеличении $n$ множества, на которых эти функции равны единице, убывают. Поэтому образы операторов умножения вложены друг в друга. Для всех проекторов $Q$ один и тот же, так что $H_1\supset H_2\supset H_3\supset\ldots$.
 
-Проекторы $\Pi$ и $I-\Pi$ сохраняют $\Dom(A)$ и коммутируют с $A$, поскольку в представлении через $Q$ они являются операторами умножения. Ортогональность их образов даёт
+\at{2vVFhb3IBsw}{5095}{1:24:55}.
+Возьмём любой единичный вектор $u_1\in H_1$. В $H_2$ найдём единичный вектор $u_2$, ортогональный $u_1$. Это можно сделать, даже если $H_2=H_1$. Продолжая, выбираем
+\[
+ u_n\in H_n,\qquad \norm{u_n}=1,\qquad
+ u_n\perp\langle u_1,\ldots,u_{n-1}\rangle.
+\]
+На каждом шаге требуется ортогональность конечному числу векторов, а $H_n$ бесконечномерно.
+
+\at{2vVFhb3IBsw}{5206}{1:26:46}.
+Проверим, что это искомая последовательность Вейля. Векторы $u_n$ единичные. Любая ортонормированная последовательность слабо сходится к нулю. Действительно, дополним $(u_n)$ до ортонормированного базиса пространства $\Hh$. Для каждого $v\in\Hh$ числа $(v,u_n)$~--- координаты $v$ при векторах $u_n$ этого базиса. Поэтому $\bigl((v,u_n)\bigr)_{n\ge1}\in\ell^2$, откуда $(v,u_n)\to0$.
+
+\at{2vVFhb3IBsw}{5420}{1:30:20}.
+Как и в доказательстве теоремы~\ref{thm:self-adjoint-spectrum-via-projections}, запишем
 \begin{align*}
- \norm{(A-\lambda I)u_n}^2
- &=\norm{\Pi(A-\lambda I)u_n}^2
-    +\norm{(I-\Pi)(A-\lambda I)u_n}^2\\
- &\ge\norm{(A-\lambda I)(I-\Pi)u_n}^2 .
+ u_n&=\Pi_{(\lambda-1/n,\lambda+1/n)}u_n
+     =QM_{\chi_{(\lambda-1/n,\lambda+1/n)}\circ\alpha}Q^{-1}u_n,\\
+ \psi_n&=Q^{-1}u_n
+     =M_{\chi_{(\lambda-1/n,\lambda+1/n)}\circ\alpha}Q^{-1}u_n.
 \end{align*}
-Последняя норма в квадрате равна
+Значит, там, где $\psi_n(x)\ne0$, почти всюду $|\alpha(x)-\lambda|<1/n$. В частности, $\alpha\psi_n\in L^2(X,\mu)$, то есть $u_n\in\Dom(A)$.
+
+По спектральной теореме~\ref{thm:self-adjoint-spectral-model} $A=QM_\alpha Q^{-1}$. Для скалярного оператора $\lambda I=QM_\lambda Q^{-1}$ с тем же $Q$, поскольку $Q$ и $Q^{-1}$ сокращаются (\at{2vVFhb3IBsw}{5760}{1:36:00}). В силу унитарности $Q$
+\begin{align*}
+ \norm{(A-\lambda)u_n}^2
+ &=\norm{QM_{\alpha-\lambda}Q^{-1}u_n}^2\\
+ &=\int_X|\alpha(x)-\lambda|^2|\psi_n(x)|^2\,\dd\mu(x)\\
+ &\le\frac1{n^2}\int_X|\psi_n(x)|^2\,\dd\mu(x)
+ =\frac1{n^2}\norm{u_n}^2=\frac1{n^2}\longrightarrow0.
+\end{align*}
+
+\item \textit{Достаточность.} \at{2vVFhb3IBsw}{5890}{1:38:10}.
+Пусть такая последовательность нашлась. Допустим, что $\lambda\notin\sigma_{\rm ess}(A)$. По критерию Вейля $\lambda\in\sigma(A)$, поэтому $\lambda\in\sigma_{\rm discr}(A)$. Значит, найдётся $\varepsilon>0$ такое, что
 \[
- \int_X|\alpha(x)-\lambda|^2\,
-       \chi_{\{|\alpha-\lambda|\ge\varepsilon\}}(x)
-       |(Q^{-1}u_n)(x)|^2\,\dd\mu(x)
- \ge\varepsilon^2\norm{(I-\Pi)u_n}^2.
+ \operatorname{rk}\Pi_{(\lambda-\varepsilon,\lambda+\varepsilon)}=k<\infty.
 \]
-По неравенству треугольника $\norm{(I-\Pi)u_n}\ge1-\norm{\Pi u_n}$, а правая часть стремится к $1$. При достаточно больших $n$ получаем $\norm{(A-\lambda I)u_n}^2\ge\varepsilon^2/2$, что противоречит выбору $u_n$.
+Обозначим этот проектор через $\Pi$. Возьмём ортонормированный базис $e_1,\ldots,e_k$ в $\operatorname{Im}\Pi$. Тогда
+\[
+ \Pi u=\sum_{j=1}^k(u,e_j)e_j,\qquad
+ \Pi u_n=\sum_{j=1}^k(u_n,e_j)e_j\longrightarrow0.
+\]
+Действительно, $(u_n,e_j)\to0$ при каждом $j$ в силу слабой сходимости $u_n$ к нулю. Здесь существенно, что число слагаемых конечно.
+
+\at{2vVFhb3IBsw}{6100}{1:41:40}.
+Покажем, что тогда $(A-\lambda)u_n$ не стремится к нулю. Вставим $I=\Pi+(I-\Pi)$ и применим теорему Пифагора. Поскольку $\Pi$~--- функция от $A$, операторы $\Pi$ и $A$ перестановочны на $\Dom(A)$. Поэтому
+\begin{align*}
+ \norm{(A-\lambda)u_n}^2
+ &=\norm{\Pi(A-\lambda)u_n}^2
+    +\norm{(I-\Pi)(A-\lambda)u_n}^2\\
+ &\ge\norm{(A-\lambda)(I-\Pi)u_n}^2.
+\end{align*}
+\at{2vVFhb3IBsw}{6270}{1:44:30}.
+Снова воспользуемся спектральной теоремой~\ref{thm:self-adjoint-spectral-model}. Там, где характеристическая функция равна единице, $|\alpha-\lambda|\ge\varepsilon$. Отсюда
+\begin{align*}
+ &\norm{(A-\lambda)(I-\Pi)u_n}^2\\
+ &\quad=\int_X|\alpha-\lambda|^2
+       \chi_{\{|\alpha-\lambda|\ge\varepsilon\}}
+       |Q^{-1}u_n|^2\,\dd\mu\\
+ &\quad\ge\varepsilon^2\norm{(I-\Pi)u_n}^2
+ \ge\varepsilon^2\bigl(1-\norm{\Pi u_n}\bigr)^2.
+\end{align*}
+Последнее неравенство следует из неравенства треугольника для $u_n-\Pi u_n$, поскольку $\norm{u_n}=1$. Так как $\Pi u_n\to0$, при достаточно больших $n$ получаем
+\[
+ \norm{(A-\lambda)u_n}^2\ge\frac{\varepsilon^2}{2}.
+\]
+Противоречие.\qedhere
 \end{enumerate}
 \end{proof}
 
